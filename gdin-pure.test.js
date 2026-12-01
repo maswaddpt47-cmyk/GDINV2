@@ -4,7 +4,7 @@ const {
   pct, esc, excelDate, parseDt, dayDiff, bizDays, monthLabel, typeColor,
   count, countEntries, countThemas, lignesAvecThemas, countTypes, normKey, normCms, extractDominantCms, parseXlsText,
   normEtat, isRealisee, countDemandes, dateFr, mentionRevisabilite, parseRows, mapColonnes, demojibakeUtf16, moisDeLaPeriode, libelleLignes,
-  cleDoublon, compterDoublons,
+  cleDoublon, compterDoublons, dateCivileParis, dateFichierRetenue, libelleDateFichier,
   estAtelier, cleSessionAtelier, compterSessionsAtelier, statsAteliers,
   numeroterParticipants, cleFusion, numeroterLignes, fusionnerImport, attribuerConum, deriverAttributionCms,
   neutraliserFormule, celluleCSV, retirerMotifs, baseAncienne, completerRangs,
@@ -1775,4 +1775,31 @@ describe('formaterCommeNombre', () => {
   });
   it('arrondit une valeur intermédiaire au format du modèle', () =>
     assert.equal(formaterCommeNombre(1234.6, decouperNombre('20 226')), '1 235'));
+});
+
+describe('date du fichier source (landing)', () => {
+  it('donne la date civile de Paris, dans les deux sens du décalage', () => {
+    assert.equal(dateCivileParis(Date.UTC(2026, 10, 27, 23, 30)), '2026-11-28');   // hiver UTC+1 : déjà le 28
+    assert.equal(dateCivileParis(Date.UTC(2026, 6, 1, 22, 30)), '2026-07-02');     // été UTC+2
+    assert.equal(dateCivileParis(Date.UTC(2026, 6, 1, 21, 30)), '2026-07-01');
+    assert.equal(dateCivileParis(Date.UTC(2026, 10, 27, 10, 0)), '2026-11-27');
+  });
+  it('traite une valeur absente ou aberrante comme inconnue, jamais comme 1970', () => {
+    for (const v of [0, -1, NaN, Infinity, undefined, null, '1764000000000', 1000]) assert.equal(dateCivileParis(v), null, String(v));
+  });
+  it('retient la date la plus récente et ignore ce qui n\'est pas une date', () => {
+    assert.equal(dateFichierRetenue('2026-11-20', '2026-11-27'), '2026-11-27');
+    assert.equal(dateFichierRetenue('2026-11-27', '2026-11-20'), '2026-11-27');
+    assert.equal(dateFichierRetenue(undefined, '2026-11-20'), '2026-11-20');
+    assert.equal(dateFichierRetenue('2026-11-20', null), '2026-11-20');
+    assert.equal(dateFichierRetenue('27/11/2026', 'x'), null);
+    assert.equal(dateFichierRetenue(), null);
+  });
+  it('libelle : date du fichier, sinon date d\'import sous son propre nom, sinon rien', () => {
+    assert.equal(libelleDateFichier({ date_fichier: '2026-11-27', date: '01/12/2026' }), 'Fichier source du 27/11/2026');
+    assert.equal(libelleDateFichier({ date: '01/12/2026' }), 'Importé le 01/12/2026');
+    assert.equal(libelleDateFichier({ date_fichier: 'n/importe/quoi', date: '01/12/2026' }), 'Importé le 01/12/2026');
+    assert.equal(libelleDateFichier({}), '');
+    assert.equal(libelleDateFichier(null), '');
+  });
 });

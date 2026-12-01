@@ -756,6 +756,35 @@ function parseDt(v){
   }catch(e){return null;}
 }
 function dayDiff(d1,d2){if(!d1||!d2)return null;const ms=d2.getTime()-d1.getTime();return ms<0?null:Math.round(ms/86400000);}
+
+// ─── Date du fichier source (landing) ─────────────────────────────────────────
+// `lastModified` d'un fichier choisi dans le navigateur = date de modification sur
+// le disque, en général la fin du téléchargement. Ce n'est PAS prouvé pour un
+// fichier copié, extrait d'un zip ou resynchronisé : l'écran dit « Fichier source ».
+// Date civile Paris AAAA-MM-JJ (règle 57). Une valeur absente, nulle ou antérieure à
+// 2000 (certains navigateurs renvoient 0) est inconnue : null, jamais « 01/01/1970 ».
+function dateCivileParis(ms){
+  if(typeof ms!=='number'||!Number.isFinite(ms)||ms<946684800000)return null;
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ms));
+  const v=t=>p.find(x=>x.type===t).value;
+  return `${v('year')}-${v('month')}-${v('day')}`;
+}
+const _ISO_JOUR=/^\d{4}-\d{2}-\d{2}$/;
+// Fusion de fichiers : la date retenue est la plus récente, pour qu'importer un
+// fichier plus ancien après un plus récent ne fasse pas reculer l'affichage.
+function dateFichierRetenue(a,b){
+  const ok=[a,b].filter(x=>typeof x==='string'&&_ISO_JOUR.test(x));
+  return ok.length?ok.sort().pop():null;
+}
+// Texte de la landing : la date du fichier si on la connaît, sinon la date d'import
+// sous son propre libellé ; rien pour les données intégrées.
+function libelleDateFichier(meta){
+  if(!meta)return '';
+  if(typeof meta.date_fichier==='string'&&_ISO_JOUR.test(meta.date_fichier)){
+    const[a,m,j]=meta.date_fichier.split('-');return `Fichier source du ${j}/${m}/${a}`;
+  }
+  return meta.date?`Importé le ${String(meta.date)}`:'';
+}
 function bizDays(d1,d2){if(!d1||!d2)return null;const s=new Date(d1);s.setHours(0,0,0,0);const e=new Date(d2);e.setHours(0,0,0,0);if(e<s)return null;let n=0,cur=new Date(s);while(cur<e){const d=cur.getDay();if(d!==0&&d!==6)n++;cur.setDate(cur.getDate()+1);}return n;}
 
 // ─── État des actions ─────────────────────────────────────────────────────────
@@ -1546,7 +1575,7 @@ if(typeof module!=='undefined'){
     normKey,normCms,extractDominantCms,releveControle,comparerRecompte,tauxRecompte,
     esc,demojibakeUtf16,normCommuneKey,communesCanoniques,comblerConum,normKeySouple,rattacherCommune,COMMUNES_47,excelDate,parseXlsText,parseRows,mapColonnes,normHeader,formatResumeImport,estAtelier,cleSessionAtelier,compterSessionsAtelier,statsAteliers,numeroterParticipants,numeroterLignes,cleBaseAction,neutraliserFormule,celluleCSV,categorieEtat,repartitionEtats,filtrerParType,evolutionAnnuelle,evolutionParAnnee,basculerAnnee,orienteursExternes,lignesOrienteur,compterOrienteursExternes,mentionAttribution,SEUIL_ATTRIBUTION_DEDUITE,deriverActions,delaisParDemande,reactivite48,dansPeriode,tauxRealisation,retirerMotifs,baseAncienne,completerRangs,fusionnerImport,CHAMPS_MUTABLES,ORIGINES_CONUM,cleFusion,conseillersConnus,deriverAttributionCms,attribuerConum,couleurConum,indicateursFiabilite,defautsSaisie,syntheseFiabilite,niveauFiabilite,TYPE_ATELIER,ETAT_MAP,TYPE_EXCLUS,TYPE_CYCLE_PASS,ECARTER_SANS_CMS,
     typeColor,pct,monthLabel,count,countEntries,countThemas,lignesAvecThemas,countTypes,
-    parseDt,dayDiff,bizDays,
+    parseDt,dayDiff,bizDays,dateCivileParis,dateFichierRetenue,libelleDateFichier,
     normEtat,isRealisee,countDemandes,dateFr,mentionRevisabilite,decouperNombre,formaterCommeNombre,cleDoublon,compterDoublons,moisDeLaPeriode,libelleLignes,LIBELLE_LIGNES,
   };
 }
