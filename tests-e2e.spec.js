@@ -75,8 +75,8 @@ async function dismissLanding(page) {
 }
 
 /** Construit un fichier source avec SheetJS et suit le vrai parcours d'import. */
-async function importerRecords(page, records = TEST_RECORDS, filename = 'test_gdin.xlsx') {
-  const avant = await page.evaluate(({ records, filename }) => {
+async function importerRecords(page, records = TEST_RECORDS, filename = 'test_gdin.xlsx', lastModified = undefined) {
+  const avant = await page.evaluate(({ records, filename, lastModified }) => {
     const revision = _derniereRev;
     const entetes = ['N° Demande', 'Date demande', 'Date action', 'Type Action', 'Lieu / CMS',
       'Commune', 'Conseiller numérique', 'Thématique(s)', 'Référent', 'Structure orienteur',
@@ -94,9 +94,10 @@ async function importerRecords(page, records = TEST_RECORDS, filename = 'test_gd
     XLSX.utils.book_append_sheet(classeur, XLSX.utils.aoa_to_sheet([entetes, ...lignes]), 'GDIN');
     const contenu = XLSX.write(classeur, { bookType: 'xlsx', type: 'array' });
     handleAutoImport(new File([contenu], filename,
-      { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ...(lastModified ? { lastModified } : {}) }));
     return revision;
-  }, { records, filename });
+  }, { records, filename, lastModified });
   await page.waitForFunction(({ filename, avant }) => dataSource === 'imported' &&
     importMeta.filename === filename && _derniereRev > avant && pendingData === null &&
     document.getElementById('cs-label').textContent.includes('Fusion réussie'),
@@ -2215,4 +2216,37 @@ test.describe('Reprise de bout en bout — jeu FICTIF', () => {
     await ctxA.close(); await ctxB.close();
   });
 
+});
+
+// ── Landing — date du fichier source (jeu FICTIF) ─────────────────────────────
+test.describe('Landing — date du fichier source (jeu FICTIF)', () => {
+  const texteLanding = (page) => page.evaluate(() => document.getElementById('lo-data').textContent);
+  const LUNDI_27_11 = Date.UTC(2026, 10, 27, 10, 0);   // date de modification du fichier fictif
+  const VENDREDI_20_11 = Date.UTC(2026, 10, 20, 10, 0);
+
+  test('affiche la date de modification du fichier, la garde au rechargement et ne recule pas', async ({ page }) => {
+    await loadFresh(page);
+    expect(await texteLanding(page), 'données intégrées : aucune date de fichier').toBe('');
+    await dismissLanding(page);
+    await importerRecords(page, TEST_RECORDS, 'fictif-recent.xlsx', LUNDI_27_11);
+    expect(await texteLanding(page)).toBe('Fichier source du 27/11/2026');
+
+    await page.reload();
+    await page.waitForFunction(() => typeof DATA !== 'undefined' && dataSource === 'imported' && DATA.length === 3, null, { timeout: 15000 });
+    await expect(page.locator('#landing-overlay .lo-btn')).toBeVisible();
+    expect(await texteLanding(page), 'après rechargement').toBe('Fichier source du 27/11/2026');
+    await expect(page.locator('#lo-data')).toBeVisible();
+
+    await dismissLanding(page);
+    await importerRecords(page, [{ ...TEST_RECORDS[0], id_demande: 'F-ancien' }], 'fictif-ancien.xlsx', VENDREDI_20_11);
+    expect(await texteLanding(page), 'un fichier plus ancien ne fait pas reculer la date').toBe('Fichier source du 27/11/2026');
+  });
+
+  test('sans date de fichier connue, la landing le dit : « Importé le » et jamais « Fichier source »', async ({ page }) => {
+    await loadFresh(page); await dismissLanding(page);
+    await importerRecords(page, TEST_RECORDS, 'fictif-sans-date.xlsx', 1);   // lastModified 1 ms : valeur aberrante
+    const t = await texteLanding(page);
+    expect(t).toMatch(/^Importé le \d{2}\/\d{2}\/\d{4}$/);
+    expect(t).not.toMatch(/Fichier source/);
+  });
 });
