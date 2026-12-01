@@ -1,16 +1,17 @@
 # Chantiers — GDINV2
 
-État au **22/11/2026**, application `b425582` (V1.5), reprise sur `f4a3644`.
-Les trois pistes approuvées sont réalisées et testées. ZIP V1.5 fabriqué et lien
-fourni dans la conversation ; téléchargement et dépôt cloud non déclarés.
+État au **01/12/2026**, application `6842280` (V1.6 ; le site affiche `68a2ede`, le commit de fusion), reprise sur `b425582`.
+Landing sans cartouches clignotantes, avec « Fichier source du JJ/MM/AAAA » et « Site mis à jour
+le JJ/MM/AAAA » (PR n° 6 et 7, déployées ; date du fichier validée par l'utilisateur sur son
+téléphone, export de septembre → 20/09/2026). ZIP V1.6 remis dans la conversation ; dépôt cloud non déclaré.
 AG-010 clos le 22/11/2026 sur décision explicite de l'utilisateur, après avis amendé de Claude.
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
 session et de compte) :
 1. **Livraison au cloud du CD47** (règle dans `CLAUDE.md`, état dans
-   `GDINV2-BACKUP/INVENTAIRE.md`, à tenir à jour). **V1.5** (`GDIN_V1.5_2026-11-22_b425582.zip`)
-   fournie pour remplacer V1.4 ; **dépôt non déclaré**. Dernier état déclaré :
+   `GDINV2-BACKUP/INVENTAIRE.md`, à tenir à jour). **V1.6** (ZIP du 01/12/2026, application `6842280`)
+   fournie pour remplacer V1.5 ; **dépôt non déclaré**. Dernier état déclaré :
    V1.4 (`8b135f6`) déposée et consigne utilisateurs **V0.3 déposée** (*déclaré*
    les 30 et 29/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des
    zips nommés `GDIN_2026-10-29.zip` ; synthèse et note V3 du 29/10 à mettre à la
@@ -151,6 +152,14 @@ Par gain décroissant. L'encodage de « Date action » a été signalé le 20/09
 | Rendre « Urgence » fiable (consigne de saisie, ou champ retiré) | 101 urgences en 2024, 5 en 2025, 0 en 2026 : la case n'est plus cochée depuis août 2024 |
 
 ## Décisions à ne pas défaire
+
+- **Date du fichier source (01/12/2026, validée par l'utilisateur).** `importMeta.date_fichier`
+  = date civile Paris de `File.lastModified` (`dateCivileParis`, `gdin-pure.js`), la plus
+  récente des imports (`dateFichierRetenue`) ; valeur absente ou antérieure à 2000 = inconnue,
+  la landing dit alors « Importé le » (`libelleDateFichier`), jamais « Fichier source ».
+  Une base importée avant le 01/12/2026 n'a pas ce champ : réimporter l'export. « Site mis à
+  jour le » = date Paris du commit déployé, injectée par `scripts/inject-version.js`
+  (workflow et ZIP). Pas de contrôle AGORA, sur décision de l'utilisateur.
 
 Une ligne par décision ; le récit et les mesures d'origine sont dans
 `git log -p CHANTIERS.md` (version complète : avant le ménage du 28/10/2026).
