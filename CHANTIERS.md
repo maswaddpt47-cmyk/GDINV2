@@ -1,10 +1,8 @@
 # Chantiers — GDINV2
 
 État au **01/12/2026**, application `6842280` (V1.6 ; le site affiche `68a2ede`, le commit de fusion), reprise sur `b425582`.
-Landing sans cartouches clignotantes, avec « Fichier source du JJ/MM/AAAA » et « Site mis à jour
-le JJ/MM/AAAA » (PR n° 6 et 7, déployées ; date du fichier validée par l'utilisateur sur son
-téléphone, export de septembre → 20/09/2026). ZIP V1.6 remis dans la conversation ; dépôt cloud non déclaré.
-AG-010 clos le 22/11/2026 sur décision explicite de l'utilisateur, après avis amendé de Claude.
+ZIP V1.6 remis dans la conversation ; dépôt cloud non déclaré. AG-010 clos le 22/11/2026
+sur décision de l'utilisateur. Landing et date du fichier : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
@@ -23,19 +21,17 @@ session et de compte) :
 3. **À valider par l'utilisateur** : registre RGPD GDINV2 V0.2 (avec le DPO) ;
    registre de sécurité V0.9 d'`ateliers-backups` (relire la ligne sur NextStep et
    NEWGEN, « état réel non vérifié »).
-4. **Règles 53 et 54** de MD-LIB : propagées ici, à NEWGEN et NextStep le 29/10
-   (reste PAPPERBOARD, pas dans cette session).
-5. **AG-004, AG-008, AG-009 clos le 30/10/2026 avec réserves** (résumé dans
+4. **AG-004, AG-008, AG-009 clos le 30/10/2026 avec réserves** (résumé dans
    « Blocs tranchés » d'`AGORA.md`). **À faire avant toute diffusion aux élus** :
    relever d'autres couples (d'abord ceux à forte part déduite), contrôle de
    l'export réel dans l'application de l'utilisateur (chiffres seuls communiqués à Codex), retrouver les 12 lignes de l'ancien écart 412/400, lever l'écart
    37/35 des graphies de communes (`scripts/diag-communes.js` sur la colonne brute).
    Procédure : `GDINV2-BACKUP/releves/GDIN_Procedure-controle-chiffres_V0.1_2026-10-29.docx`.
    Aucun autre couple n'est « vérifié » ; la macro ne vaut pas validation indépendante.
-6. **AG-007 clos le 29/10/2026** (livraison `719fd2d` + consigne V0.3 déposées,
+5. **AG-007 clos le 29/10/2026** (livraison `719fd2d` + consigne V0.3 déposées,
    *déclaré*). Reste à mesurer l'effet des doublons sur ton export :
    `npm run audit -- export.xls`, avant le tableau d'AG-004.
-7. Contrôler à l'œil la **mention de révisabilité** (en ligne ; bandeau de la Vue
+6. Contrôler à l'œil la **mention de révisabilité** (en ligne ; bandeau de la Vue
    globale, sous-titre du Rapport, pied de la première diapo).
 
 **Ne pas refaire** : un audit Codex sur AG-003 (clos), la mise à jour SheetJS (0.20.3).
@@ -45,7 +41,7 @@ Règles permanentes, et pourquoi ce fichier ne se supprime pas : `CLAUDE.md`.
 ## Comment reprendre
 
 ```bash
-npm test                      # 360 tests unitaires · 98 e2e (npx playwright test), comptés le 17/11/2026
+npm test                      # 375 tests unitaires · 103 e2e (npx playwright test), comptés le 01/12/2026
 npm run audit -- export.xls [--suivi ../suivi.json]   # parcours réel : lues, exclues, retenues, fusionnées, réimport
 ```
 
@@ -58,18 +54,6 @@ demandes perdues par l'ancienne clé), 5 478 participations d'atelier pour 596
 séances (mesuré le 20/10/2026, `audit-export.js`).
 
 ## Chantiers ouverts
-
-- **XSS — six défauts corrigés le 29/10/2026, audit Codex fait.** Retrait du
-  motif et du JSON en ligne (AG-007, `539f74b` ; `validerSauvegardeJSON` retiré).
-  L'e2e importe un vrai XLSX : Par CMS et aides « ? » (`e846717`, `8e483a7`).
-  Audit Codex (`ateliers-backups/documents/sources/audit-codex-gdinv2-xss-2026-10-29.md`,
-  rapport tel quel + vérification) : trois thématiques non échappées de plus
-  (bilan du Rapport, « Bilan & Conclusion », bulle « Thématiques », `46a82c7`) ;
-  aucun autre chemin trouvé (93 `innerHTML`, 1 `insertAdjacentHTML`), sans preuve
-  d'absence. **Leçon** : le test hostile doit choisir un conseiller et une structure
-  *proposés*, sinon le Diapo rapport ne s'ouvre pas (règle 53 de MD-LIB). Le
-  diagnostic de doublons suspects peut augmenter sans motif ; fusion et volumes
-  inchangés.
 
 - **CHANGEMENT DE DIFFUSION (27/10/2026, demande du DSI) : deux modes, et
   aucun des deux n'est un serveur web.** Le tableau de bord sera déposé sur le
@@ -90,22 +74,12 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
   - **Constaté** : `geo.api.gouv.fr` et les tuiles fonctionnent en `file://` ;
     la CSP est la seule protection embarquée ; clé USB : 1,9 Mo, données dans le
     navigateur du poste (un autre poste réimporte un fichier source).
-  - **Dossier DSI** (dépôt privé `GDINV2-BACKUP`, `dsi/GDIN-DSI_2026-10-29/`,
-    `SOMMAIRE.txt`) : V3 à six défauts, synthèse, consigne V0.2 ; état dans `INVENTAIRE.md`.
 
-- **AG-004 — correctifs appliqués le 22/10/2026 (`6b77162`), recomptage à
-  faire.** Décisions de l'utilisateur sur les propositions de Codex (détail
-  dans `AGORA.md`) : réactivité **par demande**, pourcentages de thématiques
-  en **part de tous les accompagnements** (sans thématique compris),
-  correctifs de libellé appliqués. Reste :
-  - **Contrôle visuel** fait le 29/10/2026 sur les 11 diapos d'un couple (relevé).
-  - **Tableau « affiché / recompté / écart »** : fait le 29/10/2026 pour un couple ;
-    relevé et macro de recomptage (V0.2) dans le dépôt **privé** `GDINV2-BACKUP`,
-    `releves/`, jamais dans ce dépôt public. **L'utilisateur veut être guidé pas à
-    pas** (il ne transmet que des nombres et noms de colonnes). C'est la seule preuve
-    d'exactitude ; les correctifs n'en sont pas une (Codex). Défauts de sens
-    inscrits dans le bloc ; reste d'autres couples et l'audit Codex.
-    Réactivité et fiabilité projetées avant `6b77162` : non comparables.
+- **AG-004 — correctifs du 22/10/2026 (`6b77162`), recomptage à poursuivre.** Un couple recompté
+  et relu le 29/10/2026 (relevé et macro dans `GDINV2-BACKUP/releves/`, jamais ce dépôt public) ;
+  d'autres couples et l'audit Codex restent (voir « À faire » 4). L'utilisateur veut être guidé
+  pas à pas (il ne transmet que des nombres et noms de colonnes). Le tableau recompté est la
+  seule preuve d'exactitude ; les correctifs n'en sont pas une.
 
 - **AG-002 clos le 29/10/2026** (volets B et C abandonnés, sans réponse du
   référent archives ni du DPO ; voir « Blocs tranchés » de `AGORA.md`). Reste
@@ -117,6 +91,8 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
     dans ces trois pistes ; le nouveau contrôle garde les jours ouvrés et signale
     l'indisponibilité plutôt que recopier ce repli. Clôture de cette réserve : choix
     explicite d'une définition du CR et contrôle fictif couvrant un week-end.
+    Constaté le 01/12/2026 (jeu fictif) : Vue globale = jours ouvrés demande→action ; CR et
+    diapo = jours ouvrés demande→réalisation ; les deux ne se comparent pas.
   - **Origine partagée (audit Codex, 29/10/2026)** : GDINV2 est servi sous
     `maswaddpt47-cmyk.github.io`, comme d'autres applications (planification :
     jeton de session et préférences). Un code exécuté dans GDINV2 peut lire
@@ -276,12 +252,6 @@ Une ligne par décision ; le récit et les mesures d'origine sont dans
 - **Version du paquet** : source unique `distribution/VERSION.txt`, version et
   code injectés au ZIP et à Pages ; source brute « Source non empaquetée ».
   **Thématiques du Territoire** : barres conservant les valeurs et le dénominateur.
-- **Vérifications V1.5, données fictives** : 370 tests unitaires et 100 e2e HTTP
-  passent ; le navigateur local refuse file://, qui reste le mode de la CI.
-  Mesures 390 px et 1280×720, deux thèmes : aucun débordement des nouveaux éléments
-  ni chevauchement de huit libellés longs ; contraste du guide au moins 5,78:1.
-  Mutations détectées des trois nouvelles fonctions et de l'injection de version ;
-  suppression de l'effacement → échec des deux nouveaux parcours. ZIP vérifié.
 - **AGORA** : ne pas réduire `AGORA.md` au gabarit (auto-suffisance éprouvée,
   AG-001).
 - **Fond de carte** : `TUILES_URL` et `TUILES_ATTRIB` partagés par les deux
@@ -292,7 +262,10 @@ Une ligne par décision ; le récit et les mesures d'origine sont dans
 - **Harnais** : générateur mulberry32 (pas un LCG en `seed % n`), combinaison
   du Rapport la plus fournie, *landing* fermé par `.lo-btn`, un seul
   `.panel.active` avant toute capture. Le proxy de développement filtre cdnjs,
-  `geo.api.gouv.fr` et les tuiles : la carte se vérifie sur le site.
+  `geo.api.gouv.fr` et les tuiles : la carte se vérifie sur le site. Si le Chromium annoncé
+  par `playwright.config.js` est absent, lancer avec une config temporaire hors dépôt
+  (`executablePath` du navigateur présent), sans modifier la config (01/12/2026).
+  Le navigateur local peut refuser `file://` ; `GDIN_TEST_URL` sert les mêmes fichiers.
 
 **Limites connues, à assumer**
 
