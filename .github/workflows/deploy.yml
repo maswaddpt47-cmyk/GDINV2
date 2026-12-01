@@ -63,7 +63,8 @@ jobs:
       # Le motif est verrouillé par deploy.test.js.
       - name: Injecter la version dans les URLs locales
         run: |
-          node scripts/inject-version.js index.html "${GITHUB_SHA}"
+          DATE_MAJ="$(TZ=Europe/Paris git show -s --format=%cd --date=format-local:%Y-%m-%d "${GITHUB_SHA}")"
+          node scripts/inject-version.js index.html "${GITHUB_SHA}" "$DATE_MAJ"
           VERSION="${GITHUB_SHA::7}"
           sed -i -E 's#(<(script src|link rel="stylesheet" href)="(gdin-pure\.js|vendor/[^"?]+))"#\1?v='"$VERSION"'"#g' index.html
           echo "Version injectée : $VERSION"
