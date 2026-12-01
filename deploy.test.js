@@ -48,6 +48,8 @@ describe('cache-busting au déploiement', () => {
 
   it('le workflow injecte toujours la version avant de publier', () => {
     assert.match(WORKFLOW, /GITHUB_SHA::7/);
+    assert.match(WORKFLOW, /TZ=Europe\/Paris git show -s --format=%cd --date=format-local:%Y-%m-%d/, 'la date de mise à jour est la date civile Paris du commit');
+    assert.match(WORKFLOW, /inject-version\.js index\.html "\$\{GITHUB_SHA\}" "\$DATE_MAJ"/);
     assert.ok(
       WORKFLOW.indexOf('Injecter la version') < WORKFLOW.indexOf('upload-pages-artifact'),
       'l\'injection doit précéder la publication',

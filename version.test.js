@@ -20,6 +20,17 @@ describe('version visible du paquet', () => {
     assert.throws(() => injecterVersion(html.replaceAll('data-gdin-version', 'autre'), '2.7', 'abcdef1'), /Deux emplacements/);
   });
 
+  it('injecte la date de mise à jour au format JJ/MM/AAAA, ou refuse une date fausse', () => {
+    const apres = injecterVersion(html, '2.7', 'abcdef1234567890', '2026-12-01');
+    assert.equal((apres.match(/Site mis à jour le 01\/12\/2026/g) || []).length, 1);
+    assert.equal(apres.replace('Site mis à jour le 01/12/2026', '').replaceAll('V2.7 · code abcdef1', 'Source non empaquetée'), html);
+    assert.equal(injecterVersion(html, '2.7', 'abcdef1'), injecterVersion(html, '2.7', 'abcdef1', undefined));
+    for (const mauvaise of ['2026-02-30', '0099-01-01', '01/12/2026', '2026-13-01', '', '2026-12-01<b>']) {
+      assert.throws(() => injecterVersion(html, '2.7', 'abcdef1', mauvaise), /Date de mise à jour invalide/, mauvaise);
+    }
+    assert.throws(() => injecterVersion(html.replace('data-gdin-maj', 'autre'), '2.7', 'abcdef1', '2026-12-01'), /emplacement de date/);
+  });
+
   it('fabrique un vrai ZIP autonome dont le nom, la page et LISEZ-MOI concordent', () => {
     const depot = fs.mkdtempSync(path.join(os.tmpdir(), 'gdin-version-'));
     const lancer = (cmd, args) => execFileSync(cmd, args, { cwd: depot, encoding: 'utf8' }).trim();
@@ -46,6 +57,8 @@ describe('version visible du paquet', () => {
       assert.equal((page.match(new RegExp(`V2\\.7 · code ${revision}`, 'g')) || []).length, 2);
       assert.match(notice, new RegExp(`Paquet : V2\\.7 — code ${revision}`));
       assert.doesNotMatch(page, /Source non empaquetée|@VERSION@|@PAQUET@/);
+      const jour = lancer('git', ['log', '-1', '--format=%cd', '--date=format-local:%d/%m/%Y', '--', 'index.html', 'gdin-pure.js', 'vendor']);
+      assert.ok(page.includes(`Site mis à jour le ${jour}`), 'la date du commit du code doit figurer sur la page du ZIP');
       assert.match(lancer('git', ['show', 'HEAD:index.html']), /Source non empaquetée/);
       fs.appendFileSync(path.join(depot, 'scripts/inject-version.js'), '\n// modification non committée\n');
       assert.throws(() => lancer('bash', ['scripts/zip-cloud.sh', 'sortie']), /Modifications non commitées/);
