@@ -287,3 +287,11 @@ le même jour) ; à reproposer seulement si un fichier plus ancien est importé 
 Aucune autre nouvelle piste. Les trois pistes approuvées le
 22/11/2026 sont réalisées ; les invariants figurent ci-dessus. AG-010 est clos
 sur décision de l'utilisateur ; les réserves des AG-004/008/009 restent.
+
+## Retest du 02/12/2026 — reprise ciblée
+
+Version testée : f8e9e20494ef172fee0c91b7963c97bf0b48bd5a
+Données : fictives
+Verdict : partiel
+Preuves : Le diff depuis 1993a12 ajoute la date source aux métadonnées d’import et la date de version au ZIP et à Pages. En Chromium isolé, le XLSX de 11 lignes donne les chiffres attendus en Vue globale, dans le Rapport et son diapo, avant et après rechargement. Un second profil reste vierge. Un réimport plus ancien conserve la date source la plus récente, et une date inconnue donne « Importé le ». Un XLS tabulé puis un XLS HTML à dates typées texte s’importent. Après « Réinitialiser et importer » et rechargement, seule la nouvelle ligne subsiste. Les 29 tests Node ciblés passent. Le ZIP V1.6 reconstruit, code 6842280, s’ouvre depuis le disque hors réseau. La préparation Pages isolée injecte la date du 01/12/2026 et versionne six ressources locales.
+Limites : Le format de stockage et les exports sont inchangés. Le même XLS HTML fictif aux dates non typées est refusé sur les deux SHA. L’accès au ZIP sur Nextcloud depuis un poste de secours CD47, les chiffres réels et les réserves de l’audit XSS, dont l’origine Pages partagée, restent à vérifier. Sur un poste habilité, télécharger et extraire le ZIP applicatif de secours, puis rejouer les imports fictifs.
