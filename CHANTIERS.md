@@ -1,7 +1,8 @@
 # Chantiers — GDINV2
 
 État au **02/12/2026**, application `75ea643` (V1.8), reprise sur `941c9b2`.
-ZIP V1.8 remis dans la conversation sur GO de l'utilisateur ; dépôt cloud non déclaré. AG-010 clos le 22/11/2026
+ZIP V1.8 remis dans la conversation sur GO de l'utilisateur ; dépôt cloud non déclaré.
+Depuis V1.8, sur `main` mais **non remis en ZIP** : balayage tactile et tableaux enveloppés (téléphone). AG-010 clos le 22/11/2026
 sur décision de l'utilisateur. Landing et date du fichier : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
@@ -128,6 +129,14 @@ Par gain décroissant. L'encodage de « Date action » a été signalé le 20/09
 | Rendre « Urgence » fiable (consigne de saisie, ou champ retiré) | 101 urgences en 2024, 5 en 2025, 0 en 2026 : la case n'est plus cochée depuis août 2024 |
 
 ## Décisions à ne pas défaire
+
+- **Balayage tactile (02/12/2026, demande de l'utilisateur).** Onglets du menu (sans Import, sans
+  bouclage), Diapo Global et Diapo Rapport ; doigt vers la gauche = suivant. Décision pure :
+  `decisionBalayage` / `voisinOnglet` (`gdin-pure.js`, testés) ; gestes ignorés sur la landing, un champ,
+  un tableau, la carte ou une zone qui défile ; sur les onglets aussi sur un graphe, pas dans les
+  diaporamas. **Tout `<table class="tbl">` va dans un `<div style="overflow-x:auto">`** : sans lui
+  la page défilait horizontalement (jusqu'à 653 px pour 390) et le balayage était mort. Non
+  essayé sur un vrai téléphone : seuils (60 px, ratio 1,5, 900 ms) à régler avec l'utilisateur.
 
 - **Date du fichier source (01/12/2026, validée par l'utilisateur).** `importMeta.date_fichier`
   = date civile Paris de `File.lastModified` (`dateCivileParis`, `gdin-pure.js`), la plus
