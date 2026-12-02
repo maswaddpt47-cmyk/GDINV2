@@ -305,6 +305,9 @@ body.diapo-mode canvas{max-height:320px!important}
   grid-template-columns:1fr!important;
 }
 #dr-content canvas{max-height:280px!important}
+/* Diapo rapport, thème sombre : textes secondaires presque blancs (demande du 02/12/2026, « trop gris »).
+   Le thème clair et l'export PDF (#dr-print-container) gardent leurs couleurs. */
+body:not(.light-mode) #dr-overlay{--muted:rgba(238,242,255,.9);--dim:rgba(238,242,255,.65)}
 #diapo-overlay{display:none;position:fixed;inset:0;z-index:5000;pointer-events:none;flex-direction:column;justify-content:space-between}
 #diapo-overlay.on{display:flex}
 #diapo-topbar{pointer-events:all;background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,transparent 100%);padding:10px 16px;display:flex;align-items:center;gap:10px}
