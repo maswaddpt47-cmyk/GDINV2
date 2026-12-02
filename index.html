@@ -2499,7 +2499,7 @@ function renderCms(){
   if(activeYears.size!==ALL_YEARS.length)_rawCms=_rawCms.filter(r=>activeYears.has(r.date_demande.slice(0,4)));
   const prisesContact=_rawCms.filter(r=>(r.type_action||[]).some(t=>t.toLowerCase().includes('prise de contact'))).length;
   document.getElementById('kpi-cms').innerHTML=`
-    <div class="kpi blue"><div class="kpi-label">Demandes</div><div class="kpi-value">${data.length}</div><div class="kpi-sub">${pct(data.length,allData.length)}% de l'activité totale des CMS</div></div>
+    <div class="kpi blue"><div class="kpi-label">${libelleLignes(document.getElementById('typeFilter').value)}</div><div class="kpi-value">${data.length}</div><div class="kpi-sub">${pct(data.length,allData.length)}% de l'activité totale des CMS</div></div>
     <div class="kpi green"><div class="kpi-label">Réalisées</div><div class="kpi-value">${pct(nbRealisees,data.length)}%</div><div class="kpi-sub">${nbRealisees} à l'état Réalisée</div></div>
     <div class="kpi orange kpi-t"><div class="kpi-label">CN principal</div><div class="kpi-value kpi-texte" style="--n:${String(topCN).length}" title="${esc(topCN)}">${esc(topCN)}</div><div class="kpi-sub">${conums[topCN]||0} accompagnements</div></div>
     <div class="kpi purple"><div class="kpi-label">Orienteurs actifs</div><div class="kpi-value">${oriCount}</div><div class="kpi-sub">TS hors conseillers</div></div>
