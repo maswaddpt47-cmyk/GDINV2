@@ -1,22 +1,19 @@
 # Chantiers — GDINV2
 
-État au **02/12/2026**, application `75ea643` (V1.8), reprise sur `941c9b2`.
-ZIP V1.8 remis dans la conversation sur GO de l'utilisateur ; dépôt cloud non déclaré.
-Depuis V1.8, sur `main` mais **non remis en ZIP** : balayage tactile et tableaux enveloppés (téléphone). AG-010 clos le 22/11/2026
-sur décision de l'utilisateur. Landing et date du fichier : « Décisions à ne pas défaire ».
-Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
+État au **02/12/2026**, application `75ea643` (V1.8). Sur `main` depuis, **non remis en ZIP** : balayage
+tactile et tableaux enveloppés (téléphone). ZIP V1.8 remis sur GO ; dépôt cloud non déclaré. AG-010 clos
+le 22/11/2026 sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas
+défaire ». Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
 session et de compte) :
-1. **Livraison au cloud du CD47** (règle dans `CLAUDE.md`, état dans
-   `GDINV2-BACKUP/INVENTAIRE.md`, à tenir à jour). **V1.8** (ZIP du 02/12/2026, application `75ea643`)
-   fournie pour remplacer V1.7 (envoyée puis écartée : sans blanchiment ni nouveau graphe) ; **dépôt non déclaré**. Dernier état déclaré :
-   V1.4 (`8b135f6`) déposée et consigne utilisateurs **V0.3 déposée** (*déclaré*
-   les 30 et 29/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des
-   zips nommés `GDIN_2026-10-29.zip` ; synthèse et note V3 du 29/10 à mettre à la
-   place de celles du 28/10 (espace DSI), **après relecture** ; vérifier que ce
-   dossier n'est pas ouvert aux agents. Puis prévenir les agents (retélécharger,
-   extraire au même endroit, Ctrl+F5).
+1. **Livraison au cloud du CD47** (règle dans `CLAUDE.md`, état dans `GDINV2-BACKUP/INVENTAIRE.md`, à
+   tenir à jour). **V1.8** (ZIP du 02/12/2026, `75ea643`) remplace V1.7 (envoyée puis écartée) ;
+   **dépôt non déclaré**. Dernier état déclaré : V1.4 (`8b135f6`) et consigne V0.3 déposées (*déclaré*
+   les 29 et 30/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des zips
+   `GDIN_2026-10-29.zip` ; synthèse et note V3 du 29/10 à mettre à la place de celles du 28/10 (espace
+   DSI, **après relecture**) ; dossier DSI non ouvert aux agents à vérifier. Puis prévenir les agents
+   (retélécharger, extraire au même endroit, Ctrl+F5).
 2. **Trancher l'origine partagée** (« À trancher ») : fermer la version en ligne
    (recommandé, voulu par le DSI) ou autre domaine ; **choix de l'utilisateur**.
 3. **À valider par l'utilisateur** : registre RGPD GDINV2 V0.2 (avec le DPO) ;
@@ -41,39 +38,33 @@ Règles permanentes, et pourquoi ce fichier ne se supprime pas : `CLAUDE.md`.
 ## Comment reprendre
 
 ```bash
-npm test                      # 375 tests unitaires · 103 e2e (npx playwright test), comptés le 01/12/2026
+npm test                      # 377 tests unitaires · 105 e2e (npx playwright test), comptés le 02/12/2026
 npm run audit -- export.xls [--suivi ../suivi.json]   # parcours réel : lues, exclues, retenues, fusionnées, réimport
 ```
 
 L'export réel reste sur le poste de l'utilisateur : ne pas le demander ni le
 lire (AGENTS, règle 59). Les diagnostics s'y exécutent ; seuls les agrégats sont
-communiqués. **Seul son dernier export fait foi** ; pas de comparaison avec un ancien fichier. Référence actuelle : septembre 2026,
-24 410 lignes, 4 184 exclues (cycle Pass), 20 226 retenues, 7 271 demandes
+communiqués. **Seul son dernier export fait foi** ; pas de comparaison avec un ancien fichier. Référence de septembre 2026 (relevé du 20/10/2026 ; l'export du 02/12/2026 n'est pas mesuré,
+`npm run audit` le fera) : 24 410 lignes, 4 184 exclues (cycle Pass), 20 226 retenues, 7 271 demandes
 distinctes, **20 226 en base après fusion** (19 290 avant le 20/10/2026 : 76
 demandes perdues par l'ancienne clé), 5 478 participations d'atelier pour 596
 séances (mesuré le 20/10/2026, `audit-export.js`).
 
 ## Chantiers ouverts
 
-- **CHANGEMENT DE DIFFUSION (27/10/2026, demande du DSI) : deux modes, et
-  aucun des deux n'est un serveur web.** Le tableau de bord sera déposé sur le
-  **cloud du CD47 (un Nextcloud : stockage de fichiers, pas un hébergement
-  web)** et/ou téléchargé puis exécuté depuis le disque. GitHub Pages a
-  vocation à ne plus être la voie de diffusion.
-  - **`index.html` ne s'ouvre pas depuis le cloud** (testé le 28/10/2026) :
-    on télécharge, on **extrait le ZIP** (sinon six `ERR_FILE_NOT_FOUND`,
-    constaté le 27/10/2026), on ouvre depuis le disque, **Ctrl+F5** après chaque
-    mise à jour. Le `?v=<sha>` n'a donc plus d'objet ; `deploy.yml` et
-    `deploy.test.js` se revoient ensemble le jour où Pages est abandonné.
-  - **Pas testé** : un dossier synchronisé par le client de bureau Nextcloud
-    (*supposé* : « Toujours disponible localement » requis). Le client n'est pas
-    installé sur le poste de l'utilisateur ; ce mode dépend du DSI.
-  - **Risque propre au drive** : un espace partagé diffuse ce qu'on y dépose
-    (fichier source, CSV détaillé, ancien export JSON). **Le dossier partagé
-    porte l'application, jamais les données.**
-  - **Constaté** : `geo.api.gouv.fr` et les tuiles fonctionnent en `file://` ;
-    la CSP est la seule protection embarquée ; clé USB : 1,9 Mo, données dans le
-    navigateur du poste (un autre poste réimporte un fichier source).
+- **CHANGEMENT DE DIFFUSION (27/10/2026, demande du DSI) : deux modes, aucun n'est un serveur web.**
+  Dépôt sur le **cloud du CD47 (Nextcloud : stockage de fichiers, pas un hébergement web)** et/ou
+  téléchargement puis exécution depuis le disque ; GitHub Pages a vocation à ne plus être la voie.
+  - **`index.html` ne s'ouvre pas depuis le cloud** (testé le 28/10/2026) : télécharger, **extraire le
+    ZIP** (sinon six `ERR_FILE_NOT_FOUND`, 27/10/2026), ouvrir depuis le disque, **Ctrl+F5** à chaque
+    mise à jour. Le `?v=<sha>` n'a plus d'objet : revoir `deploy.yml` et `deploy.test.js` ensemble le
+    jour où Pages est abandonné.
+  - **Pas testé** : dossier synchronisé par le client Nextcloud (*supposé* : « Toujours disponible
+    localement » requis) ; client non installé chez l'utilisateur, dépend du DSI.
+  - **Risque du drive** : un espace partagé diffuse ce qu'on y dépose. **Il porte l'application, jamais
+    les données** (fichier source, CSV détaillé, ancien export JSON).
+  - **Constaté** : `geo.api.gouv.fr` et les tuiles fonctionnent en `file://` ; la CSP est la seule
+    protection embarquée ; clé USB : 1,9 Mo, données dans le navigateur du poste.
 
 - **AG-004 — correctifs du 22/10/2026 (`6b77162`), recomptage à poursuivre.** Un couple recompté
   et relu le 29/10/2026 (relevé et macro dans `GDINV2-BACKUP/releves/`, jamais ce dépôt public) ;
@@ -107,12 +98,11 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
   - **Taux de demandes closes** : le taux affiché est un taux d'*accompagnements*
     réalisés (lignes). Un taux par demande demande une règle pour les demandes
     à plusieurs actions.
-- **Validé sur poste le 02/12/2026** (parcours guidé) : mention de révisabilité (Vue globale, Rapport,
-  première diapo), tableau États à 9 colonnes, « Autres structures » (Évolution › Par CMS), libellé
-  de réactivité. Diapo rapport, V1.8 : textes à 14 px minimum à l'écran, secondaires presque blancs (blanc validé), graphe « ce CMS vs autres structures » à barres lisibles (GO zip donné).
-  Les « badges » de l'ancienne note de septembre n'ont pas été contrôlés (sens perdu) : à retirer.
-  **Bases déjà présentes** : conservées, marquées `base_heritee`, mais incomplètes ; reconstruction
-  fiable = « Réinitialiser et importer » l'export source, puis comparer les comptes.
+- **Validé sur poste le 02/12/2026** (parcours guidé) : mention de révisabilité, tableau États à 9
+  colonnes, « Autres structures », libellé de réactivité, Diapo rapport V1.8 (14 px, textes presque
+  blancs, graphe CMS lisible). Les « badges » de l'ancienne note de septembre n'ont pas été contrôlés
+  (sens perdu) : à retirer. **Bases déjà présentes** : conservées, marquées `base_heritee`, mais
+  incomplètes ; reconstruction fiable = « Réinitialiser et importer » l'export source.
 
 ## À porter aux développeurs de l'outil de saisie
 
@@ -290,12 +280,10 @@ Une ligne par décision ; le récit et les mesures d'origine sont dans
 
 ## Pistes d'amélioration
 
-Pied de la première diapo et CR (« données importées le … ») alignés sur la date du fichier :
-proposée le 02/12/2026, **non retenue** — l'utilisateur juge l'affichage bon (export et import
-le même jour) ; à reproposer seulement si un fichier plus ancien est importé plus tard.
-Aucune autre nouvelle piste. Les trois pistes approuvées le
-22/11/2026 sont réalisées ; les invariants figurent ci-dessus. AG-010 est clos
-sur décision de l'utilisateur ; les réserves des AG-004/008/009 restent.
+Pied de la première diapo et CR (« données importées le … ») alignés sur la date du fichier : proposée
+le 02/12/2026, **non retenue** (l'utilisateur juge l'affichage bon, export et import le même jour) ; à
+reproposer si un fichier plus ancien est importé plus tard. Pistes du 22/11/2026 réalisées ; réserves
+des AG-004/008/009 : « À faire » 4.
 
 ## Retest du 02/12/2026 — reprise ciblée
 
