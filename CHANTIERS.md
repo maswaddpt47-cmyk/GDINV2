@@ -7,7 +7,7 @@ Les mesures antérieures restent datées de leur relevé. Historique : `git log 
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
 session et de compte) :
-1. **Livraison au cloud du CD47** (règle dans `CLAUDE.md`, état dans `GDINV2-BACKUP/INVENTAIRE.md`, à
+1. **Livraison au cloud du CD47 / dossier partagé** (règle dans `CLAUDE.md`, état dans `GDINV2-BACKUP/INVENTAIRE.md`, à
    tenir à jour). **V1.9** (ZIP du 02/12/2026, `0929cc6`) remplace V1.8 (V1.7, écartée, n'a jamais dû être déposée) ;
    **dépôt non déclaré**. Dernier état déclaré : V1.4 (`8b135f6`) et consigne V0.3 déposées (*déclaré*
    les 29 et 30/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des zips
@@ -59,6 +59,9 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
     ZIP** (sinon six `ERR_FILE_NOT_FOUND`, 27/10/2026), ouvrir depuis le disque, **Ctrl+F5** à chaque
     mise à jour. Le `?v=<sha>` n'a plus d'objet : revoir `deploy.yml` et `deploy.test.js` ensemble le
     jour où Pages est abandonné.
+  - **Depuis le 02/12/2026 (déclaré, non vérifié) : dossier partagé du réseau interne, plus le cloud.**
+    Version installée et chemin non précisés ; à vérifier : ouverture depuis un chemin réseau, carte
+    (tuiles et `geo.api.gouv.fr` peut-être filtrés), textes agents (`LISEZ-MOI` parle encore du cloud).
   - **Pas testé** : dossier synchronisé par le client Nextcloud (*supposé* : « Toujours disponible
     localement » requis) ; client non installé chez l'utilisateur, dépend du DSI.
   - **Risque du drive** : un espace partagé diffuse ce qu'on y dépose. **Il porte l'application, jamais

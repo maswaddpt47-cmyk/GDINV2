@@ -283,10 +283,16 @@ mise à jour — en `file://` le `?v=<sha>` ne sert plus. Le dossier déposé po
 lisible par tous ceux qui ont accès au dossier, `motif` en clair compris.
 GitHub Pages reste en service tant que son abandon n'est pas décidé (suivi :
 `CHANTIERS.md`).
+**Depuis le 02/12/2026 (déclaré par l'utilisateur, non vérifié) : l'application est
+installée dans un dossier partagé du réseau interne, plus sur le cloud.** Les agents
+l'ouvrent depuis ce dossier ; le reste vaut (Ctrl+F5 après chaque mise à jour, **l'application,
+jamais les données** dans ce dossier). Non vérifié : chemin et version installés, ouverture
+depuis un chemin réseau, carte (réseau interne filtré ?), base locale propre à chaque poste.
 
 ### Livrer les dernières versions pour le cloud du CD47 (demande du 29/10/2026)
 
-L'utilisateur téléverse lui-même sur Nextcloud (Claude n'y a pas accès). **Toute
+L'utilisateur dépose lui-même (Nextcloud, puis depuis le 02/12/2026 un dossier partagé du réseau
+interne) : Claude n'y a pas accès. **Toute
 modification de l'application ou d'un document rattaché** (consigne utilisateurs,
 `LISEZ-MOI`, `A-LIRE`, note et synthèse DSI, registres) **se termine par la remise
 des dernières versions** : `SendUserFile` des fichiers à téléverser, en disant
