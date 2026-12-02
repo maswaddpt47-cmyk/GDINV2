@@ -1,15 +1,15 @@
 # Chantiers — GDINV2
 
-État au **01/12/2026**, application `6842280` (V1.6 ; le site affiche `68a2ede`, le commit de fusion), reprise sur `b425582`.
-ZIP V1.6 remis dans la conversation ; dépôt cloud non déclaré. AG-010 clos le 22/11/2026
+État au **02/12/2026**, application `941c9b2` (V1.7), reprise sur `6842280`.
+ZIP V1.7 remis dans la conversation ; dépôt cloud non déclaré. AG-010 clos le 22/11/2026
 sur décision de l'utilisateur. Landing et date du fichier : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
 session et de compte) :
 1. **Livraison au cloud du CD47** (règle dans `CLAUDE.md`, état dans
-   `GDINV2-BACKUP/INVENTAIRE.md`, à tenir à jour). **V1.6** (ZIP du 01/12/2026, application `6842280`)
-   fournie pour remplacer V1.5 ; **dépôt non déclaré**. Dernier état déclaré :
+   `GDINV2-BACKUP/INVENTAIRE.md`, à tenir à jour). **V1.7** (ZIP du 02/12/2026, application `941c9b2`)
+   fournie pour remplacer V1.6 ; **dépôt non déclaré**. Dernier état déclaré :
    V1.4 (`8b135f6`) déposée et consigne utilisateurs **V0.3 déposée** (*déclaré*
    les 30 et 29/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des
    zips nommés `GDIN_2026-10-29.zip` ; synthèse et note V3 du 29/10 à mettre à la
@@ -31,8 +31,7 @@ session et de compte) :
 5. **AG-007 clos le 29/10/2026** (livraison `719fd2d` + consigne V0.3 déposées,
    *déclaré*). Reste à mesurer l'effet des doublons sur ton export :
    `npm run audit -- export.xls`, avant le tableau d'AG-004.
-6. Contrôler à l'œil la **mention de révisabilité** (en ligne ; bandeau de la Vue
-   globale, sous-titre du Rapport, pied de la première diapo).
+
 
 **Ne pas refaire** : un audit Codex sur AG-003 (clos), la mise à jour SheetJS (0.20.3).
 
@@ -107,11 +106,12 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
   - **Taux de demandes closes** : le taux affiché est un taux d'*accompagnements*
     réalisés (lignes). Un taux par demande demande une règle pour les demandes
     à plusieurs actions.
-- **Validation sur poste** du rendu (badges, États à 9 colonnes, « Autres
-  structures », libellé de réactivité), sur le site déployé. **Bases déjà
-  présentes** : conservées, marquées `base_heritee`, mais incomplètes ;
-  reconstruction fiable = « Réinitialiser et importer » l'export source, puis
-  comparer les comptes (20 226 pour septembre 2026).
+- **Validé sur poste le 02/12/2026** (parcours guidé) : mention de révisabilité (Vue globale, Rapport,
+  première diapo), tableau États à 9 colonnes, « Autres structures » (Évolution › Par CMS), libellé
+  de réactivité. À revoir après V1.7 : taille des textes du Diapo rapport (14 px minimum à l'écran).
+  Les « badges » de l'ancienne note de septembre n'ont pas été contrôlés (sens perdu) : à retirer.
+  **Bases déjà présentes** : conservées, marquées `base_heritee`, mais incomplètes ; reconstruction
+  fiable = « Réinitialiser et importer » l'export source, puis comparer les comptes.
 
 ## À porter aux développeurs de l'outil de saisie
 
