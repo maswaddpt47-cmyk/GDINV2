@@ -281,6 +281,9 @@ Une ligne par décision ; le récit et les mesures d'origine sont dans
 
 ## Pistes d'amélioration
 
-Aucune nouvelle piste proposée ou écartée. Les trois pistes approuvées le
+Pied de la première diapo et CR (« données importées le … ») alignés sur la date du fichier :
+proposée le 02/12/2026, **non retenue** — l'utilisateur juge l'affichage bon (export et import
+le même jour) ; à reproposer seulement si un fichier plus ancien est importé plus tard.
+Aucune autre nouvelle piste. Les trois pistes approuvées le
 22/11/2026 sont réalisées ; les invariants figurent ci-dessus. AG-010 est clos
 sur décision de l'utilisateur ; les réserves des AG-004/008/009 restent.
