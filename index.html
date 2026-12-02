@@ -2855,7 +2855,7 @@ function renderRapport(){
   const w=ch.parentElement?.clientWidth||320;
   const h=Math.max(200,cmsEntries.length*30);
   ch.width=w;ch.height=h;ch.style.maxHeight='';
-  charts['ch-rpt-comp']=new Chart(ch,{type:'bar',data:{labels:cmsEntries.map(([c])=>shortLbl(c)),datasets:[{data:cmsEntries.map(([,v])=>v),backgroundColor:cmsEntries.map(([c])=>c===cms?'rgba(59,130,246,.75)':'rgba(59,130,246,.15)'),borderColor:cmsEntries.map(([c])=>c===cms?'#3b82f6':'#253047'),borderRadius:5,borderSkipped:false,borderWidth:1.5}]},options:{responsive:false,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor()},beginAtZero:true,ticks:{precision:0,color:legendColor(),font:{size:11}}},y:{grid:{display:false},ticks:{color:legendColor(),font:{size:11}}}}}});}
+  charts['ch-rpt-comp']=new Chart(ch,{type:'bar',data:{labels:cmsEntries.map(([c])=>shortLbl(c)),datasets:[{data:cmsEntries.map(([,v])=>v),backgroundColor:cmsEntries.map(([c])=>couleurBarreCms(c===cms).fond),borderColor:cmsEntries.map(([c])=>couleurBarreCms(c===cms).bord),borderRadius:5,borderSkipped:false,borderWidth:1.5}]},options:{responsive:false,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor()},beginAtZero:true,ticks:{precision:0,color:legendColor(),font:{size:11}}},y:{grid:{display:false},ticks:{color:legendColor(),font:{size:11}}}}}});}
   // ── États actions pour ce conum × CMS ──
   const actSec=document.getElementById('rpt-actions-section');
   const actMiss=document.getElementById('rpt-actions-missing');
@@ -4710,6 +4710,14 @@ function texteSurCellule(bg){
   return L>.2?'#031126':'#eef2ff';
 }
 function legendColor(){return document.body.classList.contains('light-mode')?'#1a2235':'#dde6f5';}
+// Barres du graphe « ce CMS vs autres structures » (CR et Diapo rapport, une seule définition) : les autres
+// structures étaient en bleu à 15 % sur fond sombre, quasi invisibles (« gris sur gris », 02/12/2026).
+// Le thème clair sert aussi à l'export PDF (classe posée pendant l'export).
+function couleurBarreCms(estSelectionne){
+  const clair=document.body.classList.contains('light-mode');
+  if(estSelectionne)return{fond:clair?'#2563eb':'#3b82f6',bord:clair?'#1d4ed8':'#93c5fd'};
+  return{fond:clair?'rgba(100,116,139,.5)':'rgba(203,213,225,.55)',bord:clair?'#64748b':'#cbd5e1'};
+}
 function gridColor(){return document.body.classList.contains('light-mode')?'rgba(200,210,225,.8)':'#1a2235';}
 function applyChartTheme(){
   const c=legendColor();
@@ -5405,7 +5413,7 @@ function drSlideComparaison(c,data,allDataConum){
   const canvas=document.getElementById(chartId);
   canvas.width=canvas.parentElement?.clientWidth||400;
   canvas.height=h;
-  drCharts[chartId]=new Chart(canvas,{type:'bar',data:{labels:cmsEntries.map(([n])=>shortLbl(n)),datasets:[{data:cmsEntries.map(([,v])=>v),backgroundColor:cmsEntries.map(([n])=>n===drCms?'rgba(59,130,246,.75)':'rgba(59,130,246,.15)'),borderColor:cmsEntries.map(([n])=>n===drCms?'#3b82f6':'#253047'),borderRadius:5,borderSkipped:false,borderWidth:1.5}]},options:{responsive:false,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor()},beginAtZero:true,ticks:{precision:0,color:legendColor(),font:{size:11}}},y:{grid:{display:false},ticks:{color:legendColor(),font:{size:11}}}}}});
+  drCharts[chartId]=new Chart(canvas,{type:'bar',data:{labels:cmsEntries.map(([n])=>shortLbl(n)),datasets:[{data:cmsEntries.map(([,v])=>v),backgroundColor:cmsEntries.map(([n])=>couleurBarreCms(n===drCms).fond),borderColor:cmsEntries.map(([n])=>couleurBarreCms(n===drCms).bord),borderRadius:5,borderSkipped:false,borderWidth:1.5}]},options:{responsive:false,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:gridColor()},beginAtZero:true,ticks:{precision:0,color:legendColor(),font:{size:11}}},y:{grid:{display:false},ticks:{color:legendColor(),font:{size:11}}}}}});
 }
 
 // ── LANCEMENT / ARRÊT ──
