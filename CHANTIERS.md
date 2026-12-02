@@ -1,14 +1,14 @@
 # Chantiers — GDINV2
 
-État au **02/12/2026**, application `75ea643` (V1.8). Sur `main` depuis, **non remis en ZIP** : balayage
-tactile et tableaux enveloppés (téléphone). ZIP V1.8 remis sur GO ; dépôt cloud non déclaré. AG-010 clos
-le 22/11/2026 sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas
-défaire ». Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
+État au **02/12/2026**, application `0929cc6` (V1.9). ZIP V1.9 remis sur GO (balayage tactile et tableaux
+enveloppés, validés sur téléphone par l'utilisateur) ; dépôt cloud non déclaré. AG-010 clos le 22/11/2026
+sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
+Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
 session et de compte) :
 1. **Livraison au cloud du CD47** (règle dans `CLAUDE.md`, état dans `GDINV2-BACKUP/INVENTAIRE.md`, à
-   tenir à jour). **V1.8** (ZIP du 02/12/2026, `75ea643`) remplace V1.7 (envoyée puis écartée) ;
+   tenir à jour). **V1.9** (ZIP du 02/12/2026, `0929cc6`) remplace V1.8 (V1.7, écartée, n'a jamais dû être déposée) ;
    **dépôt non déclaré**. Dernier état déclaré : V1.4 (`8b135f6`) et consigne V0.3 déposées (*déclaré*
    les 29 et 30/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des zips
    `GDIN_2026-10-29.zip` ; synthèse et note V3 du 29/10 à mettre à la place de celles du 28/10 (espace
@@ -125,8 +125,8 @@ Par gain décroissant. L'encodage de « Date action » a été signalé le 20/09
   `decisionBalayage` / `voisinOnglet` (`gdin-pure.js`, testés) ; gestes ignorés sur la landing, un champ,
   un tableau, la carte ou une zone qui défile ; sur les onglets aussi sur un graphe, pas dans les
   diaporamas. **Tout `<table class="tbl">` va dans un `<div style="overflow-x:auto">`** : sans lui
-  la page défilait horizontalement (jusqu'à 653 px pour 390) et le balayage était mort. Non
-  essayé sur un vrai téléphone : seuils (60 px, ratio 1,5, 900 ms) à régler avec l'utilisateur.
+  la page défilait horizontalement (jusqu'à 653 px pour 390) et le balayage était mort. Essayé
+  sur téléphone par l'utilisateur le 02/12/2026 (« ça fonctionne ») ; seuils : 60 px, ratio 1,5, 900 ms.
 
 - **Date du fichier source (01/12/2026, validée par l'utilisateur).** `importMeta.date_fichier`
   = date civile Paris de `File.lastModified` (`dateCivileParis`, `gdin-pure.js`), la plus
