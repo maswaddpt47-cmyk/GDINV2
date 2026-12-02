@@ -21,4 +21,7 @@ terminer par .../GDIN/index.html et ne contenir ni "Temp" ni
 
 Apres une mise a jour : Ctrl + F5 pour charger la nouvelle version.
 
+Dossier partage du reseau interne : rien a extraire, ouvrir directement
+index.html dans le dossier GDIN (voir LISEZ-MOI.txt).
+
 Mode d'emploi complet : GDIN/LISEZ-MOI.txt

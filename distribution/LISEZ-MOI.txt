@@ -13,20 +13,20 @@ DEUX FACONS DE S'EN SERVIR
 --------------------------
 A. Depuis le disque du poste : extraire le dossier GDIN ou l'on
    veut (par exemple Documents\GDIN), puis ouvrir index.html.
-B. Depuis le cloud du CD47 (Nextcloud) : telecharger le dossier GDIN
-   (Nextcloud le fournit en zip), l'extraire sur le disque du poste,
-   puis ouvrir index.html depuis ce dossier.
-   Ouvrir le fichier depuis l'interface web du cloud ne fonctionne
-   pas (essai du 28/10/2026) : la page n'y est pas executee et les
-   fichiers voisins (vendor/, gdin-pure.js) ne sont pas trouves.
-   Verification : l'adresse doit commencer par file:///C:/ et non
-   par https://.
+B. Depuis le dossier partage du reseau interne : ouvrir le dossier
+   GDIN et double-cliquer sur index.html. Apres chaque mise a jour
+   de l'application, faire Ctrl+F5. Le dossier contient
+   L'APPLICATION, jamais les donnees.
+   Verification : l'adresse doit commencer par file:// et non par
+   https://. Ouvrir le fichier depuis une interface web (cloud)
+   ne fonctionne pas : la page n'y est pas executee et les fichiers
+   voisins (vendor/, gdin-pure.js) ne sont pas trouves.
 
 APRES CHAQUE MISE A JOUR : Ctrl+F5
 ----------------------------------
 Il n'y a pas de serveur pour signaler au navigateur que les
-fichiers ont change. Apres avoir remplace les fichiers (nouveau
-telechargement depuis le cloud), faire Ctrl+F5.
+fichiers ont change. Apres avoir remplace les fichiers (nouvelle
+version posee dans le dossier partage), faire Ctrl+F5.
 A ne pas confondre avec un import de donnees : importer un
 fichier n'appelle JAMAIS de rechargement force.
 
@@ -43,7 +43,7 @@ A SAVOIR AVANT DE S'EN SERVIR
    JSON : gardez vos fichiers source.
 
 2. NE JAMAIS DEPOSER DE DONNEES DANS LE DOSSIER PARTAGE.
-   Le dossier du cloud contient L'APPLICATION, jamais les
+   Le dossier partage contient L'APPLICATION, jamais les
    donnees. Y placer un fichier source (.xls, .xlsx), un export
    CSV ou un ancien export JSON rendrait les donnees
    d'accompagnement lisibles par tous ceux qui ont acces au
