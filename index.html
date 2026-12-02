@@ -827,8 +827,8 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
       <div class="card"><div class="card-title"><span class="dot" style="background:var(--purple)"></span>Calendrier N / N-1</div><canvas id="ch-cms-cal" style="max-height:240px"></canvas></div>
     </div>
     <div class="card"><div class="card-title"><span class="dot" style="background:var(--cyan)"></span>Top orienteurs</div>
-      <table class="tbl"><thead><tr><th>#</th><th>Orienteur</th><th>Demandes</th><th>% CMS</th><th>Conseiller principal</th></tr></thead>
-      <tbody id="tbl-cms-ori"></tbody></table>
+      <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Orienteur</th><th>Demandes</th><th>% CMS</th><th>Conseiller principal</th></tr></thead>
+      <tbody id="tbl-cms-ori"></tbody></table></div>
     </div>
     <div class="card g1">
       <div class="card-title"><span class="dot" style="background:var(--yellow)"></span>Saisonnalité — ce CMS — toutes données
@@ -858,8 +858,8 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
       <div class="card"><div class="card-title"><span class="dot" style="background:var(--purple)"></span>Mois calendaires (multi-années)</div><canvas id="ch-conum-types"></canvas></div>
     </div>
     <div class="card"><div class="card-title"><span class="dot" style="background:var(--cyan)"></span>Récap tous conseillers</div>
-      <table class="tbl"><thead><tr><th>Conseiller</th><th>Accompagnements</th><th>Orientations TS</th><th>Thématique principale</th></tr></thead>
-      <tbody id="tbl-conum-all"></tbody></table>
+      <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Conseiller</th><th>Accompagnements</th><th>Orientations TS</th><th>Thématique principale</th></tr></thead>
+      <tbody id="tbl-conum-all"></tbody></table></div>
     </div>
     <div class="card g1" id="card-heatmap-conum">
       <div class="card-title"><span class="dot" style="background:var(--yellow)"></span>Charge mensuelle — tous conseillers <span style="font-size:10px;color:var(--muted);font-weight:400;margin-left:6px">intensité par volume</span></div>
@@ -879,8 +879,8 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
       <div class="card"><div class="card-title"><span class="dot" style="background:var(--orange)"></span>Répartition par thématique (orienteurs actifs)</div><canvas id="ch-ori-thema" style="max-height:320px"></canvas></div>
     </div>
     <div class="card"><div class="card-title"><span class="dot" style="background:var(--blue)"></span>TS orienteurs</div>
-      <table class="tbl sortable" id="tbl-ori-wrap"><thead><tr><th>Orienteur</th><th>Structure</th><th>Demandes</th><th>Conseiller principal</th><th>Thématique principale</th></tr></thead>
-      <tbody id="tbl-ori"></tbody></table>
+      <div style="overflow-x:auto"><table class="tbl sortable" id="tbl-ori-wrap"><thead><tr><th>Orienteur</th><th>Structure</th><th>Demandes</th><th>Conseiller principal</th><th>Thématique principale</th></tr></thead>
+      <tbody id="tbl-ori"></tbody></table></div>
     </div>
   </div>
 
@@ -924,8 +924,8 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
     <div class="card g1"><div class="card-title"><span class="dot" style="background:var(--orange)"></span>Top thématiques abordées</div><canvas id="ch-atl-thema" style="max-height:260px"></canvas></div>
     <div class="card">
       <div class="card-title"><span class="dot" style="background:var(--blue)"></span>Top 15 lieux d'ateliers</div>
-      <table class="tbl sortable" id="tbl-atl-wrap"><thead><tr><th>Lieu</th><th>Commune</th><th>Ateliers</th><th>Conseiller principal</th><th>Thématique principale</th></tr></thead>
-      <tbody id="tbl-atl"></tbody></table>
+      <div style="overflow-x:auto"><table class="tbl sortable" id="tbl-atl-wrap"><thead><tr><th>Lieu</th><th>Commune</th><th>Ateliers</th><th>Conseiller principal</th><th>Thématique principale</th></tr></thead>
+      <tbody id="tbl-atl"></tbody></table></div>
     </div>
     <div class="card">
       <div class="card-title"><span class="dot" style="background:var(--cyan)"></span>Charge mensuelle par lieu · Ateliers</div>
@@ -971,10 +971,10 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
         </div>
         <div class="card g1">
           <div class="card-title"><span class="dot" style="background:var(--orange)"></span>États des accompagnements — détail</div>
-          <table class="tbl">
+          <div style="overflow-x:auto"><table class="tbl">
             <thead><tr><th>État</th><th>Nombre</th><th>%</th></tr></thead>
             <tbody id="tbl-rpt-act"></tbody>
-          </table>
+          </table></div>
         </div>
       </div>
       <div id="rpt-actions-missing" style="display:none"></div>
@@ -3451,7 +3451,7 @@ function renderFiabilite(){
   document.getElementById('fia-indicateurs').innerHTML=`
     <div class="card" style="margin-bottom:18px">
       <div class="card-title"><span class="dot" style="background:var(--blue)"></span>Fiabilité par indicateur</div>
-      <table class="tbl"><thead><tr>${th('libelle','Indicateur')}${th('valeur','Valeur')}${th('niveau','Fiabilité')}${th('marge','Écart mesuré')}${th('fait','Fait constaté')}</tr></thead><tbody>
+      <div style="overflow-x:auto"><table class="tbl"><thead><tr>${th('libelle','Indicateur')}${th('valeur','Valeur')}${th('niveau','Fiabilité')}${th('marge','Écart mesuré')}${th('fait','Fait constaté')}</tr></thead><tbody>
       ${ind.map(i=>`<tr>
         <td>${esc(i.libelle)}</td>
         <td class="mono">${i.valeur==null?'—':i.valeur}${i.cle==='ateliers'?` <span style="color:var(--muted);font-size:10px">séances · ${i.participations} participations</span>`:''}</td>
@@ -3459,7 +3459,7 @@ function renderFiabilite(){
         <td class="mono">${i.marge?i.marge+' %':'—'}</td>
         <td style="font-size:11px;color:var(--muted)">${esc(i.fait)}</td>
       </tr>`).join('')}
-      </tbody></table>
+      </tbody></table></div>
     </div>`;
 
   const conseiller=ind.find(i=>i.cle==='conseiller');
@@ -3479,9 +3479,9 @@ function renderFiabilite(){
   document.getElementById('fia-defauts').innerHTML=bandeau+(def.length?`
     <div class="card" style="margin-bottom:18px">
       <div class="card-title"><span class="dot" style="background:var(--yellow)"></span>Ce que l'import a constaté ou corrigé${filtre?' <span style="font-size:10px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">— sur le fichier entier, hors filtre</span>':''}</div>
-      <table class="tbl"><thead><tr><th>Constat</th><th>Lignes</th><th>Part</th></tr></thead><tbody>
+      <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Constat</th><th>Lignes</th><th>Part</th></tr></thead><tbody>
       ${def.map(d=>`<tr><td>${esc(d.libelle)}</td><td class="mono">${d.val}</td><td class="mono">${d.part} %</td></tr>`).join('')}
-      </tbody></table>
+      </tbody></table></div>
     </div>`:'');
 
   document.getElementById('fia-methode').innerHTML=`
