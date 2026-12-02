@@ -4795,6 +4795,27 @@ function drGoTo(idx){
   const PALETTE_DR=['#3b82f6','#f97316','#10b981','#8b5cf6','#22d3ee','#eab308','#ef4444','#ec4899','#06b6d4','#84cc16'];
 
   drRenderSlide(slide,c,data,allDataConum,PALETTE_DR);
+  drAgrandirTextes(c);
+}
+
+// Taille minimale des textes du Diapo rapport À L'ÉCRAN (projection) : les libellés, sous-libellés
+// et étiquettes d'axe à 9-12 px étaient illisibles à distance (demande de l'utilisateur, 02/12/2026).
+// Les grands chiffres et les titres ne bougent pas ; l'export PDF garde ses tailles (drRenderSlide).
+const DR_TAILLE_MIN=14, DR_TAILLE_MIN_GRAPHE=13;
+function drAgrandirTextes(c){
+  c.querySelectorAll('*').forEach(el=>{
+    if(![...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim()))return;
+    if(parseFloat(getComputedStyle(el).fontSize)<DR_TAILLE_MIN)el.style.fontSize=DR_TAILLE_MIN+'px';
+  });
+  const releve=o=>{if(o&&o.font&&typeof o.font.size==='number'&&o.font.size<DR_TAILLE_MIN_GRAPHE)o.font.size=DR_TAILLE_MIN_GRAPHE;};
+  Object.values(drCharts).forEach(ch=>{
+    try{
+      Object.values((ch.options&&ch.options.scales)||{}).forEach(ax=>{releve(ax.ticks);releve(ax.title);});
+      const pl=ch.options&&ch.options.plugins;
+      if(pl&&pl.legend)releve(pl.legend.labels);
+      ch.update('none');
+    }catch(e){}
+  });
 }
 
 // ── SLIDE COUVERTURE ──
