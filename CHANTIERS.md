@@ -60,8 +60,9 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
     mise à jour. Le `?v=<sha>` n'a plus d'objet : revoir `deploy.yml` et `deploy.test.js` ensemble le
     jour où Pages est abandonné.
   - **Depuis le 02/12/2026 (déclaré, non vérifié) : dossier partagé du réseau interne, plus le cloud.**
-    Version installée et chemin non précisés ; à vérifier : ouverture depuis un chemin réseau, carte
-    (tuiles et `geo.api.gouv.fr` peut-être filtrés), textes agents (`LISEZ-MOI` parle encore du cloud).
+    Les agents ouvrent `index.html` directement depuis le dossier (déclaré). Textes agents (`LISEZ-MOI`,
+    `A-LIRE`) corrigés le 02/12/2026, **pas encore en ZIP**. À vérifier : version installée, carte
+    (tuiles et `geo.api.gouv.fr` peut-être filtrés).
   - **Pas testé** : dossier synchronisé par le client Nextcloud (*supposé* : « Toujours disponible
     localement » requis) ; client non installé chez l'utilisateur, dépend du DSI.
   - **Risque du drive** : un espace partagé diffuse ce qu'on y dépose. **Il porte l'application, jamais

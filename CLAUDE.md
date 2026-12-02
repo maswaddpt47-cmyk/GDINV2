@@ -286,8 +286,9 @@ GitHub Pages reste en service tant que son abandon n'est pas décidé (suivi :
 **Depuis le 02/12/2026 (déclaré par l'utilisateur, non vérifié) : l'application est
 installée dans un dossier partagé du réseau interne, plus sur le cloud.** Les agents
 l'ouvrent depuis ce dossier ; le reste vaut (Ctrl+F5 après chaque mise à jour, **l'application,
-jamais les données** dans ce dossier). Non vérifié : chemin et version installés, ouverture
-depuis un chemin réseau, carte (réseau interne filtré ?), base locale propre à chaque poste.
+jamais les données** dans ce dossier). Déclaré le 02/12/2026 : les agents ouvrent `index.html`
+directement depuis le dossier. Non vérifié : chemin et version installés, carte (réseau interne
+filtré ?), base locale propre à chaque poste.
 
 ### Livrer les dernières versions pour le cloud du CD47 (demande du 29/10/2026)
 
