@@ -1,14 +1,14 @@
 # Chantiers — GDINV2
 
-État au **02/12/2026**, application `0929cc6` (V1.9). ZIP V1.9 remis sur GO (balayage tactile et tableaux
-enveloppés, validés sur téléphone par l'utilisateur) ; dépôt cloud non déclaré. AG-010 clos le 22/11/2026
+État au **02/12/2026**, application `0929cc6` (V1.10). ZIP V1.10 remis sur GO (V1.9 + textes agents « dossier partagé » ;
+balayage tactile et tableaux validés sur téléphone) ; dépôt dans le dossier partagé non déclaré. AG-010 clos le 22/11/2026
 sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
 session et de compte) :
 1. **Livraison au cloud du CD47 / dossier partagé** (règle dans `CLAUDE.md`, état dans `GDINV2-BACKUP/INVENTAIRE.md`, à
-   tenir à jour). **V1.9** (ZIP du 02/12/2026, `0929cc6`) remplace V1.8 (V1.7, écartée, n'a jamais dû être déposée) ;
+   tenir à jour). **V1.10** (ZIP du 02/12/2026, `0929cc6`) remplace V1.9 (V1.7, écartée, n'a jamais dû être déposée) ;
    **dépôt non déclaré**. Dernier état déclaré : V1.4 (`8b135f6`) et consigne V0.3 déposées (*déclaré*
    les 29 et 30/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des zips
    `GDIN_2026-10-29.zip` ; synthèse et note V3 du 29/10 à mettre à la place de celles du 28/10 (espace
@@ -61,7 +61,7 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
     jour où Pages est abandonné.
   - **Depuis le 02/12/2026 (déclaré, non vérifié) : dossier partagé du réseau interne, plus le cloud.**
     Les agents ouvrent `index.html` directement depuis le dossier (déclaré). Textes agents (`LISEZ-MOI`,
-    `A-LIRE`) corrigés le 02/12/2026, **pas encore en ZIP**. À vérifier : version installée, carte
+    `A-LIRE`) corrigés le 02/12/2026, dans le ZIP V1.10. À vérifier : version installée, carte
     (tuiles et `geo.api.gouv.fr` peut-être filtrés).
   - **Pas testé** : dossier synchronisé par le client Nextcloud (*supposé* : « Toujours disponible
     localement » requis) ; client non installé chez l'utilisateur, dépend du DSI.
