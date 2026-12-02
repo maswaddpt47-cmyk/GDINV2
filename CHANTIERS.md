@@ -1,15 +1,15 @@
 # Chantiers — GDINV2
 
-État au **02/12/2026**, application `941c9b2` (V1.7), reprise sur `6842280`.
-ZIP V1.7 remis dans la conversation ; dépôt cloud non déclaré. AG-010 clos le 22/11/2026
+État au **02/12/2026**, application `75ea643` (V1.8), reprise sur `941c9b2`.
+ZIP V1.8 remis dans la conversation sur GO de l'utilisateur ; dépôt cloud non déclaré. AG-010 clos le 22/11/2026
 sur décision de l'utilisateur. Landing et date du fichier : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
 session et de compte) :
 1. **Livraison au cloud du CD47** (règle dans `CLAUDE.md`, état dans
-   `GDINV2-BACKUP/INVENTAIRE.md`, à tenir à jour). **V1.7** (ZIP du 02/12/2026, application `941c9b2`)
-   fournie pour remplacer V1.6 ; **dépôt non déclaré**. Dernier état déclaré :
+   `GDINV2-BACKUP/INVENTAIRE.md`, à tenir à jour). **V1.8** (ZIP du 02/12/2026, application `75ea643`)
+   fournie pour remplacer V1.7 (envoyée puis écartée : sans blanchiment ni nouveau graphe) ; **dépôt non déclaré**. Dernier état déclaré :
    V1.4 (`8b135f6`) déposée et consigne utilisateurs **V0.3 déposée** (*déclaré*
    les 30 et 29/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des
    zips nommés `GDIN_2026-10-29.zip` ; synthèse et note V3 du 29/10 à mettre à la
@@ -108,7 +108,7 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
     à plusieurs actions.
 - **Validé sur poste le 02/12/2026** (parcours guidé) : mention de révisabilité (Vue globale, Rapport,
   première diapo), tableau États à 9 colonnes, « Autres structures » (Évolution › Par CMS), libellé
-  de réactivité. À revoir après V1.7 : taille des textes du Diapo rapport (14 px minimum à l'écran).
+  de réactivité. Diapo rapport, V1.8 : textes à 14 px minimum à l'écran, secondaires presque blancs (blanc validé), graphe « ce CMS vs autres structures » à barres lisibles (GO zip donné).
   Les « badges » de l'ancienne note de septembre n'ont pas été contrôlés (sens perdu) : à retirer.
   **Bases déjà présentes** : conservées, marquées `base_heritee`, mais incomplètes ; reconstruction
   fiable = « Réinitialiser et importer » l'export source, puis comparer les comptes.
