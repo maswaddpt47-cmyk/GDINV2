@@ -757,6 +757,24 @@ function parseDt(v){
 }
 function dayDiff(d1,d2){if(!d1||!d2)return null;const ms=d2.getTime()-d1.getTime();return ms<0?null:Math.round(ms/86400000);}
 
+// ─── Navigation par balayage (téléphone) ──────────────────────────────────────
+// Décision pure : un balayage compte s'il est assez long, nettement horizontal (un
+// défilement vertical qui dérive ne déclenche rien) et assez vif. Renvoie +1 (suivant :
+// doigt vers la gauche), -1 (précédent : doigt vers la droite) ou 0 (rien).
+function decisionBalayage(dx,dy,ms,o){
+  const min=(o&&o.min)||60,ratio=(o&&o.ratio)||1.5,maxMs=(o&&o.maxMs)||900;
+  if(![dx,dy,ms].every(Number.isFinite))return 0;
+  if(Math.abs(dx)<min||Math.abs(dx)<ratio*Math.abs(dy)||ms>maxMs||ms<0)return 0;
+  return dx<0?1:-1;
+}
+// Onglet voisin dans l'ordre du menu ; null aux extrémités (pas de bouclage).
+function voisinOnglet(ids,courant,dir){
+  const i=(ids||[]).indexOf(courant);
+  if(i<0||(dir!==1&&dir!==-1))return null;
+  const j=i+dir;
+  return j>=0&&j<ids.length?ids[j]:null;
+}
+
 // ─── Date du fichier source (landing) ─────────────────────────────────────────
 // `lastModified` d'un fichier choisi dans le navigateur = date de modification sur
 // le disque, en général la fin du téléchargement. Ce n'est PAS prouvé pour un
@@ -1575,7 +1593,7 @@ if(typeof module!=='undefined'){
     normKey,normCms,extractDominantCms,releveControle,comparerRecompte,tauxRecompte,
     esc,demojibakeUtf16,normCommuneKey,communesCanoniques,comblerConum,normKeySouple,rattacherCommune,COMMUNES_47,excelDate,parseXlsText,parseRows,mapColonnes,normHeader,formatResumeImport,estAtelier,cleSessionAtelier,compterSessionsAtelier,statsAteliers,numeroterParticipants,numeroterLignes,cleBaseAction,neutraliserFormule,celluleCSV,categorieEtat,repartitionEtats,filtrerParType,evolutionAnnuelle,evolutionParAnnee,basculerAnnee,orienteursExternes,lignesOrienteur,compterOrienteursExternes,mentionAttribution,SEUIL_ATTRIBUTION_DEDUITE,deriverActions,delaisParDemande,reactivite48,dansPeriode,tauxRealisation,retirerMotifs,baseAncienne,completerRangs,fusionnerImport,CHAMPS_MUTABLES,ORIGINES_CONUM,cleFusion,conseillersConnus,deriverAttributionCms,attribuerConum,couleurConum,indicateursFiabilite,defautsSaisie,syntheseFiabilite,niveauFiabilite,TYPE_ATELIER,ETAT_MAP,TYPE_EXCLUS,TYPE_CYCLE_PASS,ECARTER_SANS_CMS,
     typeColor,pct,monthLabel,count,countEntries,countThemas,lignesAvecThemas,countTypes,
-    parseDt,dayDiff,bizDays,dateCivileParis,dateFichierRetenue,libelleDateFichier,
+    parseDt,dayDiff,bizDays,decisionBalayage,voisinOnglet,dateCivileParis,dateFichierRetenue,libelleDateFichier,
     normEtat,isRealisee,countDemandes,dateFr,mentionRevisabilite,decouperNombre,formaterCommeNombre,cleDoublon,compterDoublons,moisDeLaPeriode,libelleLignes,LIBELLE_LIGNES,
   };
 }

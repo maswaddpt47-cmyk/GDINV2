@@ -3738,6 +3738,48 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Escape')stopDiapo();
 });
 
+// ── Balayage tactile : onglets, Diapo Global, Diapo Rapport (téléphone, 02/12/2026) ──
+// Doigt vers la gauche = suivant. Jamais à la souris (événements tactiles seulement). Ignoré :
+// landing ouverte, début de geste sur un champ, un tableau, la carte ou une zone qui défile
+// horizontalement ; sur les onglets, aussi sur un graphe (il a ses propres gestes). Dans les
+// diaporamas un graphe ne fait qu'afficher : le balayage y reste permis. Décision : decisionBalayage.
+let _balayage=null;
+function balayageIgnore(el,enDiapo){
+  for(let n=el;n&&n!==document.body&&n.nodeType===1;n=n.parentElement){
+    const t=n.tagName;
+    if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA'||t==='TABLE'||(t==='CANVAS'&&!enDiapo))return true;
+    if(n.classList.contains('leaflet-container'))return true;
+    if(n.scrollWidth>n.clientWidth+2){const ox=getComputedStyle(n).overflowX;if(ox==='auto'||ox==='scroll')return true;}
+  }
+  return false;
+}
+function balayageOnglet(dir){
+  const boutons=[...document.querySelectorAll('.sb-nav .sb-item:not(.sb-import)')];
+  const parId=new Map(boutons.map(b=>[(/switchTab\('([^']+)'/.exec(b.getAttribute('onclick'))||[])[1],b]));
+  const actif=document.querySelector('.panel.active');
+  const suivant=voisinOnglet([...parId.keys()],actif?actif.id.replace('panel-',''):'',dir);
+  if(!suivant)return;
+  const btn=parId.get(suivant);
+  switchTab(suivant,btn);
+  try{btn.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
+}
+document.addEventListener('touchstart',e=>{
+  _balayage=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),el:e.target}:null;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{_balayage=null;},{passive:true});
+document.addEventListener('touchend',e=>{
+  const b=_balayage;_balayage=null;
+  if(!b||!e.changedTouches.length)return;
+  const dir=decisionBalayage(e.changedTouches[0].clientX-b.x,e.changedTouches[0].clientY-b.y,Date.now()-b.t);
+  if(!dir)return;
+  const landing=document.getElementById('landing-overlay');
+  if(landing&&getComputedStyle(landing).display!=='none')return;
+  const enDr=drActive&&document.getElementById('dr-overlay').style.display!=='none';
+  const enDiapo=!enDr&&diapoActive;
+  if(balayageIgnore(b.el,enDr||enDiapo))return;
+  if(enDr)drNav(dir);else if(enDiapo)diapoNav(dir);else balayageOnglet(dir);
+},{passive:true});
+
 
 // PRINT
 function printRapport(){

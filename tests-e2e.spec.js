@@ -2250,3 +2250,91 @@ test.describe('Landing — date du fichier source (jeu FICTIF)', () => {
     expect(t).not.toMatch(/Fichier source/);
   });
 });
+
+// ── Balayage tactile (téléphone, jeu FICTIF) ──────────────────────────────────
+test.describe('Balayage tactile (jeu FICTIF)', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  // Vrais événements tactiles (CDP) : un doigt qui part de (x1,y1) et arrive en (x2,y2).
+  async function balayer(page, x1, y1, x2, y2, ms = 200) {
+    const cdp = await page.context().newCDPSession(page);
+    const pt = (x, y) => [{ x, y }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(x1, y1) });
+    for (let i = 1; i <= 5; i++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(x1 + (x2 - x1) * i / 5, y1 + (y2 - y1) * i / 5) });
+      await page.waitForTimeout(ms / 5);
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(150);
+  }
+  const panelActif = (page) => page.evaluate(() => document.querySelector('.panel.active').id.replace('panel-', ''));
+  const centre = (page, sel) => page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
+
+  test('les onglets suivent le doigt, sans boucler ni toucher à Import, et ignorent les faux gestes', async ({ page }) => {
+    await loadFresh(page);
+    // La landing est ouverte : le balayage est ignoré.
+    await balayer(page, 300, 400, 100, 400);
+    await dismissLanding(page);
+    expect(await panelActif(page), 'landing ouverte : rien ne bouge').toBe('global');
+
+    const k = await centre(page, '#kpi-global .kpi');
+    await balayer(page, k.x + 80, k.y, k.x - 80, k.y);
+    expect(await panelActif(page), 'gauche = onglet suivant').toBe('evolution');
+    await balayer(page, k.x - 80, k.y, k.x + 80, k.y);
+    expect(await panelActif(page), 'droite = onglet précédent').toBe('global');
+    await balayer(page, k.x - 80, k.y, k.x + 80, k.y);
+    expect(await panelActif(page), 'pas de bouclage au premier onglet').toBe('global');
+    await balayer(page, k.x, k.y + 150, k.x - 40, k.y - 150);
+    expect(await panelActif(page), 'geste vertical oblique : rien').toBe('global');
+    await balayer(page, k.x + 20, k.y, k.x - 20, k.y);
+    expect(await panelActif(page), 'geste trop court : rien').toBe('global');
+    await balayer(page, k.x + 80, k.y, k.x - 80, k.y, 1500);
+    expect(await panelActif(page), 'geste trop lent : rien').toBe('global');
+    await page.evaluate(() => document.getElementById('ch-thema').scrollIntoView({ block: 'center' }));
+    const g2 = await centre(page, '#ch-thema');
+    await balayer(page, g2.x + 80, g2.y, g2.x - 80, g2.y);
+    expect(await panelActif(page), 'début sur un graphe : ignoré sur les onglets').toBe('global');
+
+    await page.evaluate(() => { document.querySelector('.sb-item[onclick*="fiabilite"]').click(); });
+    const f = await centre(page, '#panel-fiabilite');
+    await balayer(page, f.x + 80, 120, f.x - 80, 120);
+    expect(await panelActif(page), 'après Fiabilité : jamais Import par balayage').toBe('fiabilite');
+  });
+
+  test('les deux diaporamas avancent et reculent au doigt, graphe compris', async ({ page }) => {
+    await loadFresh(page); await dismissLanding(page);
+    await importerRecords(page);
+    // Diapo Rapport
+    await page.evaluate(() => {
+      document.querySelector('.sb-item[onclick*="rapport"]').click();
+      const sc = document.getElementById('sel-rpt-conum'); sc.value = DATA[0].conum; sc.dispatchEvent(new Event('change'));
+    });
+    await page.waitForFunction(() => document.getElementById('sel-rpt-cms').options.length > 1);
+    await page.evaluate(() => {
+      const sm = document.getElementById('sel-rpt-cms'); sm.value = DATA[0].cms; sm.dispatchEvent(new Event('change'));
+      startDiapoRapport();
+    });
+    const compteur = () => page.locator('#dr-slide-counter').textContent();
+    expect(await compteur()).toMatch(/^1 \/ \d+$/);
+    const z = await centre(page, '#dr-content');
+    await balayer(page, z.x + 80, z.y, z.x - 80, z.y);
+    expect(await compteur(), 'gauche = diapo suivante').toMatch(/^2 \//);
+    await balayer(page, z.x - 80, z.y, z.x + 80, z.y);
+    expect(await compteur(), 'droite = diapo précédente').toMatch(/^1 \//);
+    await balayer(page, z.x - 80, z.y, z.x + 80, z.y);
+    expect(await compteur(), 'pas de recul avant la première').toMatch(/^1 \//);
+    await page.evaluate(() => drGoTo(DR_SLIDES.findIndex(s => s.id === 'evolution')));
+    await page.waitForFunction(() => document.querySelector('#dr-content canvas'));
+    const cv = await centre(page, '#dr-content canvas');
+    await balayer(page, cv.x + 80, cv.y, cv.x - 80, cv.y);
+    expect(await page.evaluate(() => DR_SLIDES[drIdx].id), 'un graphe de diaporama laisse passer le balayage').not.toBe('evolution');
+    await page.evaluate(() => { drActive = false; document.getElementById('dr-overlay').style.display = 'none'; });
+    // Diapo Global
+    await page.evaluate(() => { document.querySelector('.sb-item[onclick*="global"]').click(); startDiapo(); });
+    const i0 = await page.evaluate(() => diapoIdx);
+    await balayer(page, 300, 420, 100, 420);
+    expect(await page.evaluate(() => diapoIdx), 'Diapo Global : gauche = suivante').toBe(i0 + 1);
+    await balayer(page, 100, 420, 300, 420);
+    expect(await page.evaluate(() => diapoIdx), 'Diapo Global : droite = précédente').toBe(i0);
+  });
+});

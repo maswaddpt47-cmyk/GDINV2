@@ -4,7 +4,7 @@ const {
   pct, esc, excelDate, parseDt, dayDiff, bizDays, monthLabel, typeColor,
   count, countEntries, countThemas, lignesAvecThemas, countTypes, normKey, normCms, extractDominantCms, parseXlsText,
   normEtat, isRealisee, countDemandes, dateFr, mentionRevisabilite, parseRows, mapColonnes, demojibakeUtf16, moisDeLaPeriode, libelleLignes,
-  cleDoublon, compterDoublons, dateCivileParis, dateFichierRetenue, libelleDateFichier,
+  cleDoublon, compterDoublons, decisionBalayage, voisinOnglet, dateCivileParis, dateFichierRetenue, libelleDateFichier,
   estAtelier, cleSessionAtelier, compterSessionsAtelier, statsAteliers,
   numeroterParticipants, cleFusion, numeroterLignes, fusionnerImport, attribuerConum, deriverAttributionCms,
   neutraliserFormule, celluleCSV, retirerMotifs, baseAncienne, completerRangs,
@@ -1801,5 +1801,30 @@ describe('date du fichier source (landing)', () => {
     assert.equal(libelleDateFichier({ date_fichier: 'n/importe/quoi', date: '01/12/2026' }), 'Importé le 01/12/2026');
     assert.equal(libelleDateFichier({}), '');
     assert.equal(libelleDateFichier(null), '');
+  });
+});
+
+describe('navigation par balayage', () => {
+  it('suivant vers la gauche, précédent vers la droite, rien sinon', () => {
+    assert.equal(decisionBalayage(-120, 10, 300), 1);
+    assert.equal(decisionBalayage(120, -10, 300), -1);
+    assert.equal(decisionBalayage(-59, 0, 300), 0);      // trop court
+    assert.equal(decisionBalayage(-60, 0, 300), 1);      // seuil inclus
+    assert.equal(decisionBalayage(-120, 100, 300), 0);   // trop oblique (ratio 1,5)
+    assert.equal(decisionBalayage(-150, 100, 300), 1);   // juste assez horizontal
+    assert.equal(decisionBalayage(-120, 0, 901), 0);     // trop lent
+    assert.equal(decisionBalayage(-120, 0, 900), 1);
+    for (const v of [NaN, undefined, null, Infinity]) assert.equal(decisionBalayage(v, 0, 300), 0, String(v));
+    assert.equal(decisionBalayage(-120, 0, -5), 0);
+  });
+  it('onglet voisin : pas de bouclage, onglet inconnu ou sens invalide = null', () => {
+    const ids = ['global', 'evolution', 'fiabilite'];
+    assert.equal(voisinOnglet(ids, 'global', 1), 'evolution');
+    assert.equal(voisinOnglet(ids, 'evolution', -1), 'global');
+    assert.equal(voisinOnglet(ids, 'global', -1), null);
+    assert.equal(voisinOnglet(ids, 'fiabilite', 1), null);
+    assert.equal(voisinOnglet(ids, 'import', 1), null);
+    assert.equal(voisinOnglet(ids, 'global', 0), null);
+    assert.equal(voisinOnglet(undefined, 'global', 1), null);
   });
 });
