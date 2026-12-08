@@ -2356,7 +2356,7 @@ test.describe('Export CSV — désignation du filtre (jeu FICTIF)', () => {
     expect(e.tete[0]).toMatch(/^Export GDIN du \d{2}\/\d{2}\/\d{4} — filtre appliqué : type = Accompagnement · années = toutes · période du \d{2}\/\d{2}\/\d{4} au \d{2}\/\d{2}\/\d{4} · structure = toutes$/);
     expect(e.tete[1]).toBe('2 lignes exportées sur 3 en base (une partie de la base)');
     expect(e.tete[2]).toMatch(/^Fichier source du \d{2}\/\d{2}\/\d{4}$/);
-    expect(e.colonnes).toMatch(/^date_demande;date_action;conum;/);
+    expect(e.colonnes).toBe("Date demande;Date action;Conseiller;CMS;Commune;Thématiques;Type d'action;Orienteur");
     expect(e.nb).toBe(2);
     expect(e.nom).toMatch(/^GDIN_export_Accompagnement_toutes-annees_du-\d{2}-\d{2}-\d{4}_au-\d{2}-\d{2}-\d{4}\.csv$/);
 

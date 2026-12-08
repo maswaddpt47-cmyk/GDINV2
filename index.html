@@ -3529,7 +3529,7 @@ function refreshAll(){
 function exportCSV(){
   const d=getFiltered();
   if(!d.length){alert('Aucune donnée filtrée à exporter.');return;}
-  const cols=['date_demande','date_action','conum','cms','commune','themas','type_action','orienteur'];
+  const cols=['Date demande','Date action','Conseiller','CMS','Commune','Thématiques',"Type d'action",'Orienteur'];
   const header=cols.join(';');
   const rows=d.map(r=>[
     r.date_demande||'',
