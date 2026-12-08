@@ -1,6 +1,6 @@
 # Chantiers — GDINV2
 
-État au **02/12/2026**, application `0929cc6` (V1.10). ZIP V1.10 remis sur GO (V1.9 + textes agents « dossier partagé » ;
+État au **02/12/2026**, application `48d9c22` (V1.11). ZIP V1.11 remis sur GO (V1.10 + export CSV qui désigne son filtre ;
 balayage tactile et tableaux validés sur téléphone) ; dépôt dans le dossier partagé non déclaré. AG-010 clos le 22/11/2026
 sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
@@ -8,7 +8,7 @@ Les mesures antérieures restent datées de leur relevé. Historique : `git log 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
 session et de compte) :
 1. **Livraison au cloud du CD47 / dossier partagé** (règle dans `CLAUDE.md`, état dans `GDINV2-BACKUP/INVENTAIRE.md`, à
-   tenir à jour). **V1.10** (ZIP du 02/12/2026, `0929cc6`) remplace V1.9 (V1.7, écartée, n'a jamais dû être déposée) ;
+   tenir à jour). **V1.11** (ZIP du 08/12/2026, `48d9c22`) remplace V1.10 (V1.7, écartée, n'a jamais dû être déposée) ;
    **dépôt non déclaré**. Dernier état déclaré : V1.4 (`8b135f6`) et consigne V0.3 déposées (*déclaré*
    les 29 et 30/10, non vérifié). **Pas déclaré** : suppression de la V1.3 et des zips
    `GDIN_2026-10-29.zip` ; synthèse et note V3 du 29/10 à mettre à la place de celles du 28/10 (espace
