@@ -1,8 +1,7 @@
 # Chantiers — GDINV2
 
-État au **02/12/2026**, application `7342ecc` (V1.12). ZIP V1.12 remis sur GO (V1.10 + export CSV qui désigne son filtre, colonnes en français ;
-balayage tactile et tableaux validés sur téléphone) ; dépôt dans le dossier partagé non déclaré. AG-010 clos le 22/11/2026
-sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
+État au **08/12/2026**, application `7342ecc` (V1.12). ZIP V1.12 remis sur GO (export CSV qui désigne son filtre,
+colonnes en français) ; dépôt dans le dossier partagé non déclaré. AG-010 clos le 22/11/2026 sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
@@ -289,18 +288,12 @@ le 02/12/2026, **non retenue** (l'utilisateur juge l'affichage bon, export et im
 reproposer si un fichier plus ancien est importé plus tard. Pistes du 22/11/2026 réalisées ; réserves
 des AG-004/008/009 : « À faire » 4.
 
-## Retest du 02/12/2026 — reprise ciblée
+## Retests de Codex du 02/12/2026 (données fictives) — verdict partiel
 
-Version testée : f8e9e20494ef172fee0c91b7963c97bf0b48bd5a
-Données : fictives
-Verdict : partiel
-Preuves : Le diff depuis 1993a12 ajoute la date source aux métadonnées d’import et la date de version au ZIP et à Pages. En Chromium isolé, le XLSX de 11 lignes donne les chiffres attendus en Vue globale, dans le Rapport et son diapo, avant et après rechargement. Un second profil reste vierge. Un réimport plus ancien conserve la date source la plus récente, et une date inconnue donne « Importé le ». Un XLS tabulé puis un XLS HTML à dates typées texte s’importent. Après « Réinitialiser et importer » et rechargement, seule la nouvelle ligne subsiste. Les 29 tests Node ciblés passent. Le ZIP V1.6 reconstruit, code 6842280, s’ouvre depuis le disque hors réseau. La préparation Pages isolée injecte la date du 01/12/2026 et versionne six ressources locales.
-Limites : Le format de stockage et les exports sont inchangés. Le même XLS HTML fictif aux dates non typées est refusé sur les deux SHA. L’accès au ZIP sur Nextcloud depuis un poste de secours CD47, les chiffres réels et les réserves de l’audit XSS, dont l’origine Pages partagée, restent à vérifier. Sur un poste habilité, télécharger et extraire le ZIP applicatif de secours, puis rejouer les imports fictifs.
-
-## Retest du 02/12/2026 — tête de main
-Version testée : `9f0e1ce3c8f69f2a8091262b6be95892dfd1c75e`
-Données : fictives
-Verdict : partiel
-Testeur : Codex, session du 02/12/2026
-Preuves : git fetch puis git merge --ff-only réussis (codes 0), SHA complet relevé ; diff depuis 1993a12 lu : agrégats, filtres, réactivité, délais et taux inchangés, dates sous dispense AGORA explicite et libellé Par CMS conforme à AG-004 ; npm test exécuté et sortie complète lue : 375 tests, 375 réussis, 0 échec, code 0 ; deux XLSX FICTIFS de 6 et 5 lignes générés hors dépôt depuis le jeu versionné ; ZIP V1.7 reconstruit par le script du dépôt (code 0), application f056173, ancêtre de la version testée ; fonctions printRapport, exportDiapoPDF et bloc @media print identiques à 1993a12 par comparaison statique.
-Limites : suite Playwright complète non exécutée, aucun code de retour disponible (appel interrompu avant création du journal) ; lancement Chromium du parcours bloqué avant toute page (code 1, setsockopt Operation not permitted, SIGTRAP), donc imports/réimports, tableau affiché/recompté/écart, concordance Rapport/Diapo, landing, tuile Par CMS, lisibilité sombre et rendu PDF non vérifiés dans cette session ; le ZIP déjà remis n'a pas été vérifié, seul le ZIP reconstruit l'a été ; accès de secours CD47 non vérifié ; chiffres réels à contrôler dans l'application du propriétaire, chiffres seuls ; dépôt cloud non déclaré ; origine partagée du site non vérifiée. Main a avancé pendant le retest vers cc098c868a59fe6ce43e2be4c07df9e88afd8aa3 : cette nouvelle tête n'est pas testée.
+`f8e9e20` : chiffres attendus en Vue globale, Rapport et diapo avant et après rechargement, second profil
+vierge, date source et « Importé le » conformes, imports XLS tabulé et HTML à dates typées OK ; un XLS
+HTML à dates non typées est refusé (déjà sur `1993a12`). `9f0e1ce` : `npm test` 375/375, aucun écart de
+calcul au diff ; Chromium bloqué dans son environnement, donc parcours imports, landing, tuile Par CMS,
+lisibilité sombre et PDF non vérifiés par lui (vérifiés depuis, sur poste, voir ci-dessus). **Reste à
+vérifier sur un poste habilité** : le ZIP du dossier partagé, les chiffres réels, les réserves de l'audit
+XSS (origine Pages partagée). Détail des preuves : `git log -p CHANTIERS.md`.
