@@ -4,7 +4,7 @@ const {
   pct, esc, excelDate, parseDt, dayDiff, bizDays, monthLabel, typeColor,
   count, countEntries, countThemas, lignesAvecThemas, countTypes, normKey, normCms, extractDominantCms, parseXlsText,
   normEtat, isRealisee, countDemandes, dateFr, mentionRevisabilite, parseRows, mapColonnes, demojibakeUtf16, moisDeLaPeriode, libelleLignes,
-  cleDoublon, compterDoublons, decisionBalayage, voisinOnglet, dateCivileParis, dateFichierRetenue, libelleDateFichier,
+  cleDoublon, compterDoublons, decisionBalayage, voisinOnglet, enteteExportCSV, dateCivileParis, dateFichierRetenue, libelleDateFichier,
   estAtelier, cleSessionAtelier, compterSessionsAtelier, statsAteliers,
   numeroterParticipants, cleFusion, numeroterLignes, fusionnerImport, attribuerConum, deriverAttributionCms,
   neutraliserFormule, celluleCSV, retirerMotifs, baseAncienne, completerRangs,
@@ -1826,5 +1826,32 @@ describe('navigation par balayage', () => {
     assert.equal(voisinOnglet(ids, 'import', 1), null);
     assert.equal(voisinOnglet(ids, 'global', 0), null);
     assert.equal(voisinOnglet(undefined, 'global', 1), null);
+  });
+});
+
+describe('désignation du filtre dans l\'export CSV', () => {
+  const base = { type: 'Accompagnement', toutesAnnees: true, annees: ['2025', '2022'], from: '2022-02-11', to: '2026-12-01', structure: '',
+    nbFiltre: 8550, nbBase: 20226, meta: { date_fichier: '2026-12-02', date: '02/12/2026' }, jourExport: '2026-12-08' };
+  it('dit le type, les années, la période, la part de la base et la date du fichier', () => {
+    const e = enteteExportCSV(base);
+    assert.equal(e.lignes.length, 3);
+    assert.equal(e.lignes[0], 'Export GDIN du 08/12/2026 — filtre appliqué : type = Accompagnement · années = toutes · période du 11/02/2022 au 01/12/2026 · structure = toutes');
+    assert.equal(e.lignes[1], '8550 lignes exportées sur 20226 en base (une partie de la base)');
+    assert.equal(e.lignes[2], 'Fichier source du 02/12/2026');
+    assert.equal(e.nom, 'GDIN_export_Accompagnement_toutes-annees_du-11-02-2022_au-01-12-2026.csv');
+  });
+  it('années choisies triées, tous types, structure, toute la base, source non datée', () => {
+    const e = enteteExportCSV({ ...base, type: '', toutesAnnees: false, annees: ['2025', '2024'], structure: 'CMS Agen Montanou', nbFiltre: 5, nbBase: 5, meta: null });
+    assert.match(e.lignes[0], /type = tous types · années = 2024, 2025 · période du 11\/02\/2022/);
+    assert.match(e.lignes[0], /structure = CMS Agen Montanou$/);
+    assert.equal(e.lignes[1], '5 lignes exportées sur 5 en base (toute la base)');
+    assert.equal(e.lignes[2], 'Source non datée');
+    assert.equal(e.nom, 'GDIN_export_tous-types_2024-2025_du-11-02-2022_au-01-12-2026_CMS-Agen-Montanou.csv');
+  });
+  it('nom de fichier sans accent, espace ni barre ; dates inconnues marquées « ? »', () => {
+    const e = enteteExportCSV({ ...base, type: 'Orientation vers un tiers', from: '', to: 'x' });
+    assert.match(e.nom, /^GDIN_export_Orientation-vers-un-tiers_toutes-annees_du-\?_au-\?\.csv$/);
+    assert.match(e.lignes[0], /période du \? au \?/);
+    assert.doesNotMatch(enteteExportCSV({ ...base, type: 'Démarche à l\'été / test' }).nom, /[ éà'\/]/);
   });
 });

@@ -794,6 +794,30 @@ function dateFichierRetenue(a,b){
   const ok=[a,b].filter(x=>typeof x==='string'&&_ISO_JOUR.test(x));
   return ok.length?ok.sort().pop():null;
 }
+// ─── Désignation du filtre dans l'export CSV ─────────────────────────────────
+// Le CSV ne porte que les lignes filtrées : sans cette désignation on le prenait pour toute la
+// base (remarque de l'utilisateur, 08/12/2026). Trois lignes en tête, avant les colonnes, et un nom de
+// fichier qui dit type, années et période. o : {type, toutesAnnees, annees[], from, to (AAAA-MM-JJ),
+// structure, nbFiltre, nbBase, meta, jourExport (AAAA-MM-JJ)}.
+function enteteExportCSV(o){
+  const fr=iso=>dateFr(iso)||'?';
+  const sur=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  const type=o.type||'tous types';
+  const annees=(o.annees||[]).slice().sort();
+  const libAnnees=o.toutesAnnees?'toutes':(annees.join(', ')||'aucune');
+  const struct=o.structure||'toutes';
+  const part=o.nbFiltre===o.nbBase?'toute la base':'une partie de la base';
+  const lignes=[
+    `Export GDIN du ${fr(o.jourExport)} — filtre appliqué : type = ${type} · années = ${libAnnees} · période du ${fr(o.from)} au ${fr(o.to)} · structure = ${struct}`,
+    `${o.nbFiltre} lignes exportées sur ${o.nbBase} en base (${part})`,
+    (typeof libelleDateFichier==='function'&&libelleDateFichier(o.meta))||'Source non datée',
+  ];
+  const nom=['GDIN_export',sur(type)||'tous-types',o.toutesAnnees?'toutes-annees':(sur(annees.join('-'))||'aucune-annee'),
+    'du-'+fr(o.from).replace(/\//g,'-'),'au-'+fr(o.to).replace(/\//g,'-')];
+  if(o.structure)nom.push(sur(o.structure));
+  return{lignes,nom:nom.join('_')+'.csv'};
+}
+
 // Texte de la landing : la date du fichier si on la connaît, sinon la date d'import
 // sous son propre libellé ; rien pour les données intégrées.
 function libelleDateFichier(meta){
@@ -1593,7 +1617,7 @@ if(typeof module!=='undefined'){
     normKey,normCms,extractDominantCms,releveControle,comparerRecompte,tauxRecompte,
     esc,demojibakeUtf16,normCommuneKey,communesCanoniques,comblerConum,normKeySouple,rattacherCommune,COMMUNES_47,excelDate,parseXlsText,parseRows,mapColonnes,normHeader,formatResumeImport,estAtelier,cleSessionAtelier,compterSessionsAtelier,statsAteliers,numeroterParticipants,numeroterLignes,cleBaseAction,neutraliserFormule,celluleCSV,categorieEtat,repartitionEtats,filtrerParType,evolutionAnnuelle,evolutionParAnnee,basculerAnnee,orienteursExternes,lignesOrienteur,compterOrienteursExternes,mentionAttribution,SEUIL_ATTRIBUTION_DEDUITE,deriverActions,delaisParDemande,reactivite48,dansPeriode,tauxRealisation,retirerMotifs,baseAncienne,completerRangs,fusionnerImport,CHAMPS_MUTABLES,ORIGINES_CONUM,cleFusion,conseillersConnus,deriverAttributionCms,attribuerConum,couleurConum,indicateursFiabilite,defautsSaisie,syntheseFiabilite,niveauFiabilite,TYPE_ATELIER,ETAT_MAP,TYPE_EXCLUS,TYPE_CYCLE_PASS,ECARTER_SANS_CMS,
     typeColor,pct,monthLabel,count,countEntries,countThemas,lignesAvecThemas,countTypes,
-    parseDt,dayDiff,bizDays,decisionBalayage,voisinOnglet,dateCivileParis,dateFichierRetenue,libelleDateFichier,
+    parseDt,dayDiff,bizDays,decisionBalayage,voisinOnglet,dateCivileParis,dateFichierRetenue,libelleDateFichier,enteteExportCSV,
     normEtat,isRealisee,countDemandes,dateFr,mentionRevisabilite,decouperNombre,formaterCommeNombre,cleDoublon,compterDoublons,moisDeLaPeriode,libelleLignes,LIBELLE_LIGNES,
   };
 }

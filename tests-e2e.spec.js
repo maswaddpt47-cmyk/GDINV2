@@ -1374,7 +1374,7 @@ test.describe('Sauvegarde et réinitialisation cohérentes', () => {
     }
     await page.evaluate(() => { document.getElementById('typeFilter').value = ''; });
     const csv = await telecharger(() => exportCSV());
-    const lignes = csv.replace(/^﻿/, '').trimEnd().split(/\r?\n/);
+    const lignes = csv.replace(/^﻿/, '').trimEnd().split(/\r?\n/).slice(3);   // 3 lignes de désignation du filtre, puis les colonnes
     expect(lignes[0].split(';')).not.toContain('motif');
     expect(lignes).toHaveLength(records.length + 1);
     expect(csv).not.toContain('MOTIF_PRIVE_TEST_');
@@ -2336,5 +2336,35 @@ test.describe('Balayage tactile (jeu FICTIF)', () => {
     expect(await page.evaluate(() => diapoIdx), 'Diapo Global : gauche = suivante').toBe(i0 + 1);
     await balayer(page, 100, 420, 300, 420);
     expect(await page.evaluate(() => diapoIdx), 'Diapo Global : droite = précédente').toBe(i0);
+  });
+});
+
+// ── Export CSV — désignation du filtre (jeu FICTIF) ───────────────────────────
+test.describe('Export CSV — désignation du filtre (jeu FICTIF)', () => {
+  async function exporter(page) {
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.btn-csv').click()]);
+    const flux = await dl.createReadStream(); const morceaux = [];
+    for await (const m of flux) morceaux.push(m);
+    const lignes = Buffer.concat(morceaux).toString('utf8').replace(/^﻿/, '').trimEnd().split(/\r?\n/);
+    return { nom: dl.suggestedFilename(), tete: lignes.slice(0, 3).map(l => l.replace(/^"|"$/g, '')), colonnes: lignes[3], nb: lignes.length - 4 };
+  }
+
+  test('le CSV dit son filtre et la part de la base, dans son nom et ses 3 premières lignes', async ({ page }) => {
+    await loadFresh(page); await dismissLanding(page);
+    await importerRecords(page);   // 3 lignes fictives dont 2 accompagnements
+    let e = await exporter(page);
+    expect(e.tete[0]).toMatch(/^Export GDIN du \d{2}\/\d{2}\/\d{4} — filtre appliqué : type = Accompagnement · années = toutes · période du \d{2}\/\d{2}\/\d{4} au \d{2}\/\d{2}\/\d{4} · structure = toutes$/);
+    expect(e.tete[1]).toBe('2 lignes exportées sur 3 en base (une partie de la base)');
+    expect(e.tete[2]).toMatch(/^Fichier source du \d{2}\/\d{2}\/\d{4}$/);
+    expect(e.colonnes).toMatch(/^date_demande;date_action;conum;/);
+    expect(e.nb).toBe(2);
+    expect(e.nom).toMatch(/^GDIN_export_Accompagnement_toutes-annees_du-\d{2}-\d{2}-\d{4}_au-\d{2}-\d{2}-\d{4}\.csv$/);
+
+    await page.evaluate(() => { document.getElementById('typeFilter').value = ''; refreshAll(); });
+    e = await exporter(page);
+    expect(e.tete[0]).toContain('type = tous types');
+    expect(e.tete[1]).toBe('3 lignes exportées sur 3 en base (toute la base)');
+    expect(e.nb).toBe(3);
+    expect(e.nom).toMatch(/^GDIN_export_tous-types_toutes-annees_/);
   });
 });
