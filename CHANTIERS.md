@@ -288,6 +288,12 @@ le 02/12/2026, **non retenue** (l'utilisateur juge l'affichage bon, export et im
 reproposer si un fichier plus ancien est importé plus tard. Pistes du 22/11/2026 réalisées ; réserves
 des AG-004/008/009 : « À faire » 4.
 
+**Contacts sans suite** (prises de contact sans accompagnement du même n° de demande), indicateur par
+conseiller : proposée le 09/12/2026, **en attente** (gardée en piste par l'utilisateur). Hors app, 2026 :
+347 demandes sur 1548 (22,4 %), macros `ContactsSansSuite` et `ContactsAttribues` (`GDINV2-BACKUP/releves/`).
+Taux par conseiller dépendants de la déduction CMS (34 % déduits). À faire avant de coder : bloc AGORA
+(critère 7), définition à trancher (sans n° de demande = non rattachable ; contact récent sans suite possible).
+
 ## Retests de Codex du 02/12/2026 (données fictives) — verdict partiel
 
 `f8e9e20` : chiffres attendus en Vue globale, Rapport et diapo avant et après rechargement, second profil
