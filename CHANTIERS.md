@@ -297,3 +297,25 @@ calcul au diff ; Chromium bloqué dans son environnement, donc parcours imports,
 lisibilité sombre et PDF non vérifiés par lui (vérifiés depuis, sur poste, voir ci-dessus). **Reste à
 vérifier sur un poste habilité** : le ZIP du dossier partagé, les chiffres réels, les réserves de l'audit
 XSS (origine Pages partagée). Détail des preuves : `git log -p CHANTIERS.md`.
+
+## Retest du 09/12/2026 — export CSV
+Version testée : 85651f474114c2d99aa6f9afdd32f9daf9bbbb93
+Données : fictives
+Verdict : partiel
+Testeur : Codex Cloud, session du 09/12/2026, 07 h 37 (Paris)
+Preuves : `git fetch`, `git merge --ff-only` et injection de V1.12 depuis `distribution/VERSION.txt` (0). Parcours unique sous Chromium 156 vierge en HTTP local (0), avec import par l’interface de `fictif-recent.xlsx` puis `fictif-ancien.xlsx`, générés par le harnais du dépôt (3 puis 4 lignes en base). Relecture CSV en Python (0), ouverture dans LibreOffice Calc avec séparateur point-virgule et UTF-8 (0), relecture du résultat Calc (0). [CI nº 248 du SHA testé, jobs `test`, `e2e` et `deploy` réussis](https://github.com/maswaddpt47-cmyk/GDINV2/actions/runs/48133640727).
+Limites : ouverture directe dans Microsoft Excel non vérifiée (Excel indisponible). Le CSV ne contient pas les identifiants nécessaires pour recompter les demandes distinctes.
+
+- Avec filtre, `GDIN_export_Accompagnement_toutes-annees_du-05-04-2025_au-20-05-2025.csv` indique Accompagnement, toutes les années et structures, du 05/04 au 20/05/2025, et 1 ligne sur 4. Le texte exact contient « 1 lignes exportées ».
+- Sans filtre, `GDIN_export_tous-types_toutes-annees_du-10-03-2025_au-20-05-2025.csv` indique tous les types, années et structures, du 10/03 au 20/05/2025, et 4 lignes sur 4 (toute la base).
+- Les trois lignes donnent le filtre et la date d’export, la part de la base, puis « Fichier source du 27/11/2026 » dans les deux cas. Les huit colonnes en français et les accents sont intacts. Les deux fichiers sont encodés en UTF-8 avec BOM (`EF BB BF`).
+- Depuis `992f832`, aucun chiffre existant du tableau de bord n’a changé dans le diff. Le CSV ajoute les compteurs d’export. Aucun bloc AGORA pour ce delta.
+
+| Vue globale, données fictives | Affiché | Recompté CSV | Écart |
+| --- | ---: | ---: | ---: |
+| Avec filtre — lignes d’action | 1 | 1 | 0 |
+| Avec filtre — conseillers actifs | 1 | 1 | 0 |
+| Avec filtre — structures couvertes | 1 | 1 | 0 |
+| Sans filtre — lignes d’action | 4 | 4 | 0 |
+| Sans filtre — conseillers actifs | 2 | 2 | 0 |
+| Sans filtre — structures couvertes | 1 | 1 | 0 |
