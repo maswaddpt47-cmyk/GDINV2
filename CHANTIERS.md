@@ -62,12 +62,9 @@ séances (mesuré le 20/10/2026, `audit-export.js`).
     Les agents ouvrent `index.html` directement depuis le dossier (déclaré). Textes agents (`LISEZ-MOI`,
     `A-LIRE`) corrigés le 02/12/2026, dans le ZIP V1.10. À vérifier : version installée, carte
     (tuiles et `geo.api.gouv.fr` peut-être filtrés).
-  - **Pas testé** : dossier synchronisé par le client Nextcloud (*supposé* : « Toujours disponible
-    localement » requis) ; client non installé chez l'utilisateur, dépend du DSI.
   - **Risque du drive** : un espace partagé diffuse ce qu'on y dépose. **Il porte l'application, jamais
     les données** (fichier source, CSV détaillé, ancien export JSON).
-  - **Constaté** : `geo.api.gouv.fr` et les tuiles fonctionnent en `file://` ; la CSP est la seule
-    protection embarquée ; clé USB : 1,9 Mo, données dans le navigateur du poste.
+  - **Constaté** : `geo.api.gouv.fr` et les tuiles fonctionnent en `file://` ; la CSP est la seule protection embarquée.
 
 - **AG-004 — correctifs du 22/10/2026 (`6b77162`), recomptage à poursuivre.** Un couple recompté
   et relu le 29/10/2026 (relevé et macro dans `GDINV2-BACKUP/releves/`, jamais ce dépôt public) ;
@@ -187,15 +184,10 @@ Une ligne par décision ; le récit et les mesures d'origine sont dans
 - **Thématiques** (AG-004) : une fois par ligne, % de **toutes** les lignes ;
   un Top 3 se compte en union (`lignesAvecThemas`), jamais en additionnant ;
   jamais « demandes ».
-- **Animations** (validées à l'œil sur téléphone le 28/10/2026 ; limite acceptée :
-  une capture pendant le comptage peut montrer un chiffre intermédiaire). Un graphe
-  rejoue **toujours** à son arrivée à l'écran ; la fermeture de l'écran d'accueil
-  rejoue la Vue globale ; une barre de liste se vide **sans transition** avant de
-  pousser ; tuiles en cascade (80 ms) (`NombreAnime`, `quandVisible`) ; jamais
-  pendant l'export PDF ni l'impression (`ANIM.suspendu`, contre-preuve e2e) ; e2e
-  en mouvement réduit via `contextOptions`. Un KPI ne glisse que depuis **le même
-  indicateur** (emplacement + libellé + unité : 1125 % sinon) ; tout chiffre de
-  18 px et plus est animé (test de balayage).
+- **Animations** (validées sur téléphone le 28/10/2026) : un graphe rejoue à son arrivée à l'écran, une barre
+  de liste se vide sans transition, tuiles en cascade (`NombreAnime`, `quandVisible`) ; **jamais pendant l'export
+  PDF ni l'impression** (`ANIM.suspendu`, contre-preuve e2e) ; e2e en mouvement réduit. Un KPI ne glisse que
+  depuis le même indicateur (emplacement + libellé + unité : 1125 % sinon).
 - **Fiabilité** : la marge d'un indicateur porte sur sa propre population ;
   « Solide » = moins de 1 % de défauts *détectés*, jamais « chiffres exacts ».
   La synthèse nomme l'indicateur le plus sensible, ne résume pas au pire.
@@ -261,13 +253,9 @@ Une ligne par décision ; le récit et les mesures d'origine sont dans
   testé dans les deux thèmes).
 - **Ne pas retirer les contre-preuves** e2e (`Garde-fous IndexedDB`,
   `Classement des communes`).
-- **Harnais** : générateur mulberry32 (pas un LCG en `seed % n`), combinaison
-  du Rapport la plus fournie, *landing* fermé par `.lo-btn`, un seul
-  `.panel.active` avant toute capture. Le proxy de développement filtre cdnjs,
-  `geo.api.gouv.fr` et les tuiles : la carte se vérifie sur le site. Si le Chromium annoncé
-  par `playwright.config.js` est absent, lancer avec une config temporaire hors dépôt
-  (`executablePath` du navigateur présent), sans modifier la config (01/12/2026).
-  Le navigateur local peut refuser `file://` ; `GDIN_TEST_URL` sert les mêmes fichiers.
+- **Harnais** : générateur mulberry32 (pas un LCG en `seed % n`), *landing* fermé par `.lo-btn`, un seul
+  `.panel.active` avant toute capture. Le proxy de développement filtre cdnjs, `geo.api.gouv.fr` et les tuiles.
+  Chromium absent : config temporaire hors dépôt (`executablePath`). `file://` refusé : `GDIN_TEST_URL`.
 
 **Limites connues, à assumer**
 
@@ -296,32 +284,14 @@ Taux par conseiller dépendants de la déduction CMS (34 % déduits). À faire a
 
 ## Retests de Codex du 02/12/2026 (données fictives) — verdict partiel
 
-`f8e9e20` : chiffres attendus en Vue globale, Rapport et diapo avant et après rechargement, second profil
-vierge, date source et « Importé le » conformes, imports XLS tabulé et HTML à dates typées OK ; un XLS
-HTML à dates non typées est refusé (déjà sur `1993a12`). `9f0e1ce` : `npm test` 375/375, aucun écart de
-calcul au diff ; Chromium bloqué dans son environnement, donc parcours imports, landing, tuile Par CMS,
-lisibilité sombre et PDF non vérifiés par lui (vérifiés depuis, sur poste, voir ci-dessus). **Reste à
-vérifier sur un poste habilité** : le ZIP du dossier partagé, les chiffres réels, les réserves de l'audit
-XSS (origine Pages partagée). Détail des preuves : `git log -p CHANTIERS.md`.
+`f8e9e20` et `9f0e1ce` : chiffres conformes avant/après rechargement, `npm test` 375/375, aucun écart de calcul ;
+parcours navigateur non vérifiés par Codex (vérifiés depuis sur poste). **Reste à vérifier sur un poste
+habilité** : ZIP du dossier partagé, chiffres réels, réserves de l'audit XSS (origine Pages partagée).
 
-## Retest du 09/12/2026 — export CSV
-Version testée : 85651f474114c2d99aa6f9afdd32f9daf9bbbb93
-Données : fictives
-Verdict : partiel
-Testeur : Codex Cloud, session du 09/12/2026, 07 h 37 (Paris)
-Preuves : `git fetch`, `git merge --ff-only` et injection de V1.12 depuis `distribution/VERSION.txt` (0). Parcours unique sous Chromium 156 vierge en HTTP local (0), avec import par l’interface de `fictif-recent.xlsx` puis `fictif-ancien.xlsx`, générés par le harnais du dépôt (3 puis 4 lignes en base). Relecture CSV en Python (0), ouverture dans LibreOffice Calc avec séparateur point-virgule et UTF-8 (0), relecture du résultat Calc (0). [CI nº 248 du SHA testé, jobs `test`, `e2e` et `deploy` réussis](https://github.com/maswaddpt47-cmyk/GDINV2/actions/runs/48133640727).
-Limites : ouverture directe dans Microsoft Excel non vérifiée (Excel indisponible). Le CSV ne contient pas les identifiants nécessaires pour recompter les demandes distinctes.
+## Retest du 09/12/2026 — export CSV (verdict partiel)
 
-- Avec filtre, `GDIN_export_Accompagnement_toutes-annees_du-05-04-2025_au-20-05-2025.csv` indique Accompagnement, toutes les années et structures, du 05/04 au 20/05/2025, et 1 ligne sur 4. Le texte exact contient « 1 lignes exportées ».
-- Sans filtre, `GDIN_export_tous-types_toutes-annees_du-10-03-2025_au-20-05-2025.csv` indique tous les types, années et structures, du 10/03 au 20/05/2025, et 4 lignes sur 4 (toute la base).
-- Les trois lignes donnent le filtre et la date d’export, la part de la base, puis « Fichier source du 27/11/2026 » dans les deux cas. Les huit colonnes en français et les accents sont intacts. Les deux fichiers sont encodés en UTF-8 avec BOM (`EF BB BF`).
-- Depuis `992f832`, aucun chiffre existant du tableau de bord n’a changé dans le diff. Le CSV ajoute les compteurs d’export. Aucun bloc AGORA pour ce delta.
-
-| Vue globale, données fictives | Affiché | Recompté CSV | Écart |
-| --- | ---: | ---: | ---: |
-| Avec filtre — lignes d’action | 1 | 1 | 0 |
-| Avec filtre — conseillers actifs | 1 | 1 | 0 |
-| Avec filtre — structures couvertes | 1 | 1 | 0 |
-| Sans filtre — lignes d’action | 4 | 4 | 0 |
-| Sans filtre — conseillers actifs | 2 | 2 | 0 |
-| Sans filtre — structures couvertes | 1 | 1 | 0 |
+Codex Cloud, `85651f4`, données fictives, Chromium + LibreOffice Calc, CI nº 248 verte. Nom de fichier, 3 lignes
+d'en-tête (filtre, part de la base, « Fichier source du … »), 8 colonnes françaises, UTF-8 avec BOM : conformes ;
+recomptage CSV = affichage (écart 0 sur lignes, conseillers, structures, avec et sans filtre). Aucun chiffre
+existant modifié, pas de bloc AGORA. **Non vérifié** : ouverture dans Excel ; le CSV ne porte pas les
+identifiants pour recompter les demandes distinctes. Détail : `git log -p CHANTIERS.md`.
