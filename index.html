@@ -2025,7 +2025,7 @@ function renderGlobal(){
   document.getElementById('kpi-global2').innerHTML=`
     <div class="kpi green"><div class="kpi-label">Demandes réalisées</div><div class="kpi-value">${realisees}</div><div class="kpi-sub">${pct(realisees,data.length)}% de réalisation</div></div>
     <div class="kpi blue"><div class="kpi-label">Bénéficiaires connus</div><div class="kpi-value">${benefConnu}</div><div class="kpi-sub">${pct(benefConnu,data.length)}% bénéf. déjà suivis</div></div>
-    <div class="kpi yellow" data-tip="Jours ouvrés (lundi-vendredi, fériés non retirés)\nentre la date de demande et la date d'action,\nmoyenne arrondie au jour. Lignes sans date d'action\nignorées. Ne se compare pas au « Délai total »\ndu Rapport (qui va jusqu'à la réalisation)."><div class="kpi-label">Délai moyen${pointVigilance('delais')}</div><div class="kpi-value">${avgDelai!=null?avgDelai+'j':'—'}</div><div class="kpi-sub">jours ouvrés, demande → action · ${withDelai.length} dossiers</div></div>`;
+    <div class="kpi yellow" data-tip="Jours ouvrés (lundi-vendredi, fériés non retirés)\nentre la date de demande et la date d'action,\nmoyenne arrondie au jour. Lignes sans date d'action\nignorées. Ce n'est pas le délai de réponse (voir la\nRéactivité 48 h). Ne se compare pas au « Délai total »\ndu Rapport (qui va jusqu'à la réalisation)."><div class="kpi-label">Délai jusqu'à l'action${pointVigilance('delais')}</div><div class="kpi-value">${avgDelai!=null?avgDelai+'j':'—'}</div><div class="kpi-sub">jours ouvrés, demande → action · ${withDelai.length} dossiers</div></div>`;
 
   // Évolution mensuelle (global)
   {
@@ -2827,7 +2827,7 @@ function renderRapport(){
   document.getElementById('kpi-rpt').innerHTML=`
     <div class="kpi blue"><div class="kpi-label">Accompagnements</div><div class="kpi-value">${data.length}</div><div class="kpi-sub">${pct(data.length,dataConum.length)}% activité CN</div></div>
     <div class="kpi orange"><div class="kpi-label">Orienteurs actifs</div><div class="kpi-value">${oriCount}</div><div class="kpi-sub">TS hors conseillers</div></div>
-    <div class="kpi cyan" data-tip="Jours ouvrés (lundi-vendredi, fériés non retirés)\nentre la date de demande et la date de réalisation,\nsur les lignes réalisées, moyenne arrondie au jour.\nNe se compare pas au « Délai moyen » de la Vue\nglobale (qui va jusqu'à la date d'action)."><div class="kpi-label">Délai total</div><div class="kpi-value">${hasAct&&moyR2!=null?moyR2+'j':'—'}</div><div class="kpi-sub">jours ouvrés, demande → réalisation</div></div>
+    <div class="kpi cyan" data-tip="Jours ouvrés (lundi-vendredi, fériés non retirés)\nentre la date de demande et la date de réalisation,\nsur les lignes réalisées, moyenne arrondie au jour.\nNe se compare pas au « Délai jusqu'à l'action » de la\nVue globale."><div class="kpi-label">Délai total</div><div class="kpi-value">${hasAct&&moyR2!=null?moyR2+'j':'—'}</div><div class="kpi-sub">jours ouvrés, demande → réalisation</div></div>
     <div class="kpi purple"><div class="kpi-label">Communes couvertes</div><div class="kpi-value">${communesRpt}</div><div class="kpi-sub">sur ce CMS</div></div>`;
   // Axe complet : un mois sans activité s'affiche à zéro au lieu de
   // disparaître. L'axe tiré des données faisait voisiner à l'écran deux

@@ -2146,7 +2146,7 @@ test.describe('Reprise de bout en bout — jeu FICTIF', () => {
   //    communes Agen/Boé = 2, délai total (jours ouvrés demande→réalisation, réalisées) : (2+4+4+2)/4 = 3 j.
   const ATTENDU = {
     global: { 'Accompagnements': '9', 'Demandes distinctes': '9', 'Conseillers actifs': '2', 'Structures couvertes': '2',
-      'Thématique dominante': 'Santé', 'Demandes réalisées': '7', 'Bénéficiaires connus': '3', 'Délai moyen': '2j' },
+      'Thématique dominante': 'Santé', 'Demandes réalisées': '7', 'Bénéficiaires connus': '3', 'Délai jusqu\'à l\'action': '2j' },
     rapport: { titre: 'Fictif Alice — CMS Agen Montanou', 'Accompagnements': '5', 'Orienteurs actifs': '3', 'Délai total': '3j', 'Communes couvertes': '2' },
     diapo: { 'Accompagnements': '5', 'Orienteurs actifs': '3', 'Communes': '2', 'Délai total': '3j' },
   };
