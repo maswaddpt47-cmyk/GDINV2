@@ -4993,8 +4993,8 @@ function drSlideEvol(c,data,palette){
     const valsCur=allMonths.map((_,mi)=>data.filter(r=>r.date_demande.slice(0,4)===yCur&&parseInt(r.date_demande.slice(5,7))-1===mi).length);
     const valsPrev=allMonths.map((_,mi)=>allDataCmsEvol.filter(r=>r.date_demande.slice(0,4)===yPrevEvol&&parseInt(r.date_demande.slice(5,7))-1===mi).length);
     datasets=[
-      {label:yCur,data:valsCur,backgroundColor:colCur+'55',borderColor:colCur,borderWidth:1.5,borderRadius:4,borderSkipped:false,type:'bar'},
       {label:yPrevEvol,data:valsPrev,backgroundColor:colPrev+'33',borderColor:colPrev,borderWidth:1.5,borderRadius:4,borderSkipped:false,type:'bar'},
+      {label:yCur,data:valsCur,backgroundColor:colCur+'55',borderColor:colCur,borderWidth:1.5,borderRadius:4,borderSkipped:false,type:'bar'},
     ];
   } else {
     datasets=years.map((yr,i)=>{
