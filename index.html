@@ -3615,8 +3615,8 @@ function buildBilan(){
   const p48Color=p48===null?'var(--muted)':p48>=95?'var(--green)':p48>=85?'var(--orange)':'var(--red)';
   // Période
   const dates=data.map(r=>r.date_demande).sort();
-  const debut=dates[0]?.slice(0,7).replace('-','/');
-  const fin=dates[dates.length-1]?.slice(0,7).replace('-','/');
+  const debut=dates[0]?.slice(0,7).split('-').reverse().join('/');
+  const fin=dates[dates.length-1]?.slice(0,7).split('-').reverse().join('/');
 
   // Titre adapté au contexte
   const ctxLabel=diapoCms?`${diapoCms}`:'Lot-et-Garonne';
@@ -4876,8 +4876,8 @@ function drAgrandirTextes(c){
 // ── SLIDE COUVERTURE ──
 function drSlideCover(c,data){
   const dates=data.map(r=>r.date_demande).sort();
-  const debut=dates[0]?.slice(0,7).replace('-','/')||'—';
-  const fin=dates[dates.length-1]?.slice(0,7).replace('-','/')||'—';
+  const debut=dates[0]?.slice(0,7).split('-').reverse().join('/')||'—';
+  const fin=dates[dates.length-1]?.slice(0,7).split('-').reverse().join('/')||'—';
   // Années réellement présentées : celles des lignes du couple, pas la sélection mémorisée (qui peut
   // contenir des années où ce couple n'a rien).
   const anneesData=[...new Set(data.map(r=>r.date_demande.slice(0,4)))].sort();
