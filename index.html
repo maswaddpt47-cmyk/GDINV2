@@ -562,7 +562,7 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
 .controle-notice{font-size:12px;line-height:1.6;color:var(--text);margin:10px 0}
 .controle-guide button{margin-top:10px;white-space:normal}
 @media(max-width:600px){.controle-grid,.controle-fraction{grid-template-columns:minmax(0,1fr)}}
-.vue-cms [onclick*="'par-conum'"],.vue-cms [onclick*="'rapport'"],.vue-cms [onclick*="'fiabilite'"]{display:none!important}
+.vue-cms :is([onclick*="'global'"],[onclick*="'evolution'"],[onclick*="'orienteurs'"],[onclick*="'territoire'"],[onclick*="'ateliers'"],[onclick*="'etats'"],[onclick*="'par-conum'"],[onclick*="'rapport'"],[onclick*="'fiabilite'"],#btn-pres){display:none!important}
 .vue-cms .cn-only{display:none!important}
 .vue-cms-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;background:rgba(245,158,11,.18);color:var(--orange,#f59e0b);font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
 </style>
@@ -1508,7 +1508,7 @@ let DATA=[], dataSource='embedded', importMeta=null;
 // vue complète : aucun chemin de ce mode ne lit ni n'écrit les clés du mode complet.
 // Ce n'est pas un contrôle d'accès : retirer le paramètre rend la vue complète.
 const VUE_CMS=new URLSearchParams(location.search).get('vue')==='cms';
-const VUE_CMS_ONGLETS_MASQUES=new Set(['par-conum','rapport','fiabilite']);
+const VUE_CMS_ONGLETS_MASQUES=new Set(['global','evolution','orienteurs','territoire','ateliers','etats','par-conum','rapport','fiabilite']);
 const LS_KEY=VUE_CMS?'gdin_cms_data':'gdin_data_v3', LS_META=VUE_CMS?'gdin_cms_meta':'gdin_meta_v3';
 const IDB_NAME=VUE_CMS?'gdin_cms_idb_v1':'gdin_idb_v1';
 function reduireVueCms(records){if(VUE_CMS)anonymiserAgents(records);return records;}
@@ -1518,6 +1518,7 @@ if(VUE_CMS){
   const lg=document.querySelector('.sb-logo');
   if(lg){const b=document.createElement('span');b.className='vue-cms-badge';b.textContent='Vue CMS';b.title='Vue par CMS : aucun conseiller n\'est enregistré dans ce mode';lg.appendChild(b);}
   const f=document.getElementById('import-conum-filter');if(f&&f.parentElement)f.parentElement.style.display='none';
+  window.addEventListener('load',()=>setTimeout(()=>switchTab('par-cms'),0));
   // Colonnes et tuiles « conseiller » créées par les rendus : masquées à chaque mise à jour du DOM.
   let _mcEnCours=false;
   const masquerConseillers=()=>{
@@ -1962,7 +1963,7 @@ function makeBarList(el,data,color='blue',n=9){
 
 // TABS
 function switchTab(id,btn){
-  if(VUE_CMS&&VUE_CMS_ONGLETS_MASQUES.has(id)){id='global';btn=document.querySelector('.tab[onclick*="switchTab(\'global\'"]')||btn;}
+  if(VUE_CMS&&VUE_CMS_ONGLETS_MASQUES.has(id)){id='par-cms';btn=document.querySelector('.tab[onclick*="switchTab(\'par-cms\'"]')||btn;}
   const wasAtelier=document.getElementById('panel-ateliers').classList.contains('active');
   if(id==='ateliers'&&!wasAtelier){
     document.getElementById('typeFilter').value='Atelier';

@@ -2376,7 +2376,7 @@ test.describe('Vue CMS seulement (?vue=cms)', () => {
   const RECS = [...TEST_RECORDS, { ...TEST_RECORDS[0], id_demande: '004', orienteur: 'Martin Lucie', date_demande: '2025-06-02', date_action: '2025-06-03' }];
   const URL_CMS = PAGE_URL + (PAGE_URL.includes('?') ? '&' : '?') + 'vue=cms';
 
-  test('aucun nom de conseiller en base ni à l\'écran, base complète intacte, onglets nominatifs masqués', async ({ page }) => {
+  test('aucun nom de conseiller en base ni à l\'écran, base complète intacte, seul « Par CMS » reste', async ({ page }) => {
     // 1. Vue complète : une base avec les noms existe déjà dans ce navigateur.
     await loadFresh(page); await dismissLanding(page); await importerRecords(page, RECS);
     const baseComplete = await page.evaluate(() => localStorage.getItem('gdin_snap_v4'));
@@ -2403,15 +2403,15 @@ test.describe('Vue CMS seulement (?vue=cms)', () => {
     expect(etat.n).toBe(RECS.length);
     expect(etat.orienteurs).toBe('CAF:1|Mairie:1|Pôle Emploi:1'); // « Martin Lucie » (conseillère) reste exclue
 
-    // 3. Aucun nom sur les onglets restants ; les onglets nominatifs sont masqués.
-    for (const id of ['global', 'evolution', 'par-cms', 'orienteurs', 'ateliers', 'etats']) {
-      await page.evaluate((id) => switchTab(id, document.querySelector(`.tab[onclick*="switchTab('${id}'"]`)), id);
-      const texte = await page.evaluate(() => document.querySelector('.panel.active').innerText);
-      for (const nom of NOMS) expect(texte, id).not.toContain(nom);
+    // 3. Seul « Par CMS » (et Import) reste : les autres onglets sont masqués et redirigent vers lui.
+    for (const id of ['global', 'evolution', 'orienteurs', 'territoire', 'ateliers', 'etats', 'par-conum', 'rapport', 'fiabilite']) {
+      await expect(page.locator(`.tab[onclick*="switchTab('${id}'"]`).first(), id).toBeHidden();
+      await page.evaluate((id) => switchTab(id, null), id);
+      expect(await page.evaluate(() => document.querySelector('.panel.active').id), id).toBe('panel-par-cms');
     }
-    for (const id of ['par-conum', 'rapport', 'fiabilite']) {
-      await expect(page.locator(`.tab[onclick*="switchTab('${id}'"]`).first()).toBeHidden();
-    }
+    await expect(page.locator('.tab[onclick*="switchTab(\'par-cms\'"]').first()).toBeVisible();
+    const texte = await page.evaluate(() => document.querySelector('.panel.active').innerText);
+    for (const nom of NOMS) expect(texte).not.toContain(nom);
     // 4. La vue complète, rechargée sans paramètre, retrouve ses noms.
     await page.goto(PAGE_URL);
     await page.waitForFunction(() => typeof window.switchTab === 'function', { timeout: 15000 });
