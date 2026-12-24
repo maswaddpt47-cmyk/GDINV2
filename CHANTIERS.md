@@ -280,13 +280,15 @@ conseiller : proposée le 09/12/2026, **en attente** (gardée en piste par l'uti
 Taux par conseiller dépendants de la déduction CMS (34 % déduits). À faire avant de coder : bloc AGORA
 (critère 7), définition à trancher (sans n° de demande = non rattachable ; contact récent sans suite possible).
 
-**Vue « CMS seulement » par URL (`?vue=cms`)** : demande de la cheffe de l'utilisateur (24/12/2026, bilans CMS :
-éviter que les collègues se comparent). **En attente**, l'utilisateur tranche avec elle ; **ne pas coder**. Bloc AG-011
-ouvert, Codex amendé le 24/12/2026 (`85af963`) : base CMS sans aucune identité d'agent (référents compris),
-stockage entièrement séparé du mode complet, critère 7 applicable (`ORI_EXCL`, Rapport et Diapo rapport exigent
-un conseiller × CMS : masquer, pas de Rapport CMS en V1), ni compteur de « lapins » ni orientations « du CMS »
-sans décision (état « Annulée » ≠ lapin ; « externes » = hors conseillers, pas hors CMS). Réserve de l'auteur : un CMS
-tenu par un seul conseiller le désigne quand même ; alternative sans code : un PDF par CMS remis à chacun.
+**Vue « CMS seulement » par URL (`?vue=cms`)** : demande de la cheffe de l'utilisateur (24/12/2026). **Codée le
+24/12/2026 sur « n'attends pas, vas-y »**, selon l'amendement de Codex (AG-011, `85af963`, bloc resté ouvert : l'utilisateur
+tranche avec sa cheffe). `anonymiserAgents` (`gdin-pure.js`) vide conseiller et référents-conseillers avant tout
+stockage ; clés `gdin_cms_*` et IndexedDB séparées (aucun chemin ne touche la base complète) ; onglets Par conseiller,
+Rapport, Fiabilité et sections nominatives masqués, diapos Rapport/Par conseiller retirées, CSV sans colonne
+conseiller. Vérifié sur données fictives : totaux, orienteurs externes et tableaux identiques à la vue complète (aux colonnes
+conseiller près), aucun nom nulle part, 4 mutants rejetés. **Pas de contrôle d'accès** : retirer le paramètre rend la
+vue complète. Hors V1 : Rapport par CMS, compteur de « lapins », orientations « du CMS » (décisions de l'utilisateur).
+Réserve de l'auteur : un CMS tenu par un seul conseiller le désigne quand même ; alternative : un PDF par CMS.
 
 ## Retests de Codex du 02/12/2026 (données fictives) — verdict partiel
 
