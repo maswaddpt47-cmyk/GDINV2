@@ -1,7 +1,6 @@
 # Chantiers — GDINV2
 
-État au **09/12/2026**, application `188f095` (V1.13). ZIP V1.13 remis sur GO (V1.12 + tuile « Délai jusqu'à l'action »
-et bulles d'explication des délais) ; dépôt dans le dossier partagé non déclaré. AG-010 clos le 22/11/2026 sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
+État au **24/12/2026**, application `b478e40` (dernier ZIP remis : V1.13, `188f095`) ; depuis le 09/12 : diapo évolution mensuelle années inversées, période en mm/aaaa. Dépôt de la V1.13 dans le dossier partagé non déclaré. AG-010 clos le 22/11/2026 sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
@@ -28,7 +27,6 @@ session et de compte) :
 5. **AG-007 clos le 29/10/2026** (livraison `719fd2d` + consigne V0.3 déposées,
    *déclaré*). Reste à mesurer l'effet des doublons sur ton export :
    `npm run audit -- export.xls`, avant le tableau d'AG-004.
-
 
 **Ne pas refaire** : un audit Codex sur AG-003 (clos), la mise à jour SheetJS (0.20.3).
 
@@ -282,6 +280,14 @@ conseiller : proposée le 09/12/2026, **en attente** (gardée en piste par l'uti
 Taux par conseiller dépendants de la déduction CMS (34 % déduits). À faire avant de coder : bloc AGORA
 (critère 7), définition à trancher (sans n° de demande = non rattachable ; contact récent sans suite possible).
 
+**Vue « CMS seulement » par URL (`?vue=cms`)** : demande de la cheffe de l'utilisateur (24/12/2026, bilans CMS :
+éviter que les collègues se comparent). **En attente**, l'utilisateur tranche avec elle ; **ne pas coder**. Bloc AG-011
+ouvert, Codex amendé le 24/12/2026 (`85af963`) : base CMS sans aucune identité d'agent (référents compris),
+stockage entièrement séparé du mode complet, critère 7 applicable (`ORI_EXCL`, Rapport et Diapo rapport exigent
+un conseiller × CMS : masquer, pas de Rapport CMS en V1), ni compteur de « lapins » ni orientations « du CMS »
+sans décision (état « Annulée » ≠ lapin ; « externes » = hors conseillers, pas hors CMS). Réserve de l'auteur : un CMS
+tenu par un seul conseiller le désigne quand même ; alternative sans code : un PDF par CMS remis à chacun.
+
 ## Retests de Codex du 02/12/2026 (données fictives) — verdict partiel
 
 `f8e9e20` et `9f0e1ce` : chiffres conformes avant/après rechargement, `npm test` 375/375, aucun écart de calcul ;
@@ -290,8 +296,6 @@ habilité** : ZIP du dossier partagé, chiffres réels, réserves de l'audit XSS
 
 ## Retest du 09/12/2026 — export CSV (verdict partiel)
 
-Codex Cloud, `85651f4`, données fictives, Chromium + LibreOffice Calc, CI nº 248 verte. Nom de fichier, 3 lignes
-d'en-tête (filtre, part de la base, « Fichier source du … »), 8 colonnes françaises, UTF-8 avec BOM : conformes ;
-recomptage CSV = affichage (écart 0 sur lignes, conseillers, structures, avec et sans filtre). Aucun chiffre
-existant modifié, pas de bloc AGORA. **Non vérifié** : ouverture dans Excel ; le CSV ne porte pas les
-identifiants pour recompter les demandes distinctes. Détail : `git log -p CHANTIERS.md`.
+Codex, `85651f4`, données fictives, CI nº 248 verte : nom de fichier, 3 lignes d'en-tête, 8 colonnes, UTF-8 BOM
+conformes ; recomptage = affichage (écart 0). **Non vérifié** : ouverture dans Excel ; le CSV ne permet pas de
+recompter les demandes distinctes. Détail : `git log -p CHANTIERS.md`.
