@@ -562,6 +562,9 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
 .controle-notice{font-size:12px;line-height:1.6;color:var(--text);margin:10px 0}
 .controle-guide button{margin-top:10px;white-space:normal}
 @media(max-width:600px){.controle-grid,.controle-fraction{grid-template-columns:minmax(0,1fr)}}
+.vue-cms [onclick*="'par-conum'"],.vue-cms [onclick*="'rapport'"],.vue-cms [onclick*="'fiabilite'"]{display:none!important}
+.vue-cms .cn-only{display:none!important}
+.vue-cms-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;background:rgba(245,158,11,.18);color:var(--orange,#f59e0b);font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -734,7 +737,7 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
   </div>
   <div class="g2">
     <div class="card"><div class="card-title"><span class="dot" style="background:var(--blue)"></span>Thématiques</div><canvas id="ch-thema"></canvas></div>
-    <div class="card"><div class="card-title"><span class="dot" style="background:var(--orange)"></span>Répartition conseillers</div><canvas id="ch-conum"></canvas></div>
+    <div class="card cn-only"><div class="card-title"><span class="dot" style="background:var(--orange)"></span>Répartition conseillers</div><canvas id="ch-conum"></canvas></div>
   </div>
   <div class="g2">
     <div class="card"><div class="card-title"><span class="dot" style="background:var(--green)"></span><span id="tt-cms-global">Accompagnements</span> par CMS (hors DSIAN)</div><div id="bar-cms-global" class="bar-list"></div></div>
@@ -777,7 +780,7 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <div class="toggle-group" id="evolMode">
             <button class="toggle-btn active" onclick="setEvolMode('total',this)">Total</button>
-            <button class="toggle-btn" onclick="setEvolMode('conum',this)">Par conseiller</button>
+            <button class="toggle-btn cn-only" onclick="setEvolMode('conum',this)">Par conseiller</button>
             <button class="toggle-btn" onclick="setEvolMode('cms',this)">Par CMS</button>
           </div>
           <div class="toggle-group" id="nnMode">
@@ -819,7 +822,7 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
     <div class="frow"><label>CMS :</label><select id="sel-cms" onchange="renderCms()"></select><div class="year-chips" id="year-chips-cms" style="margin-left:auto"></div></div>
     <div id="kpi-cms" class="g6"></div>
     <div class="g2">
-      <div class="card"><div class="card-title"><span class="dot" style="background:var(--blue)"></span>Conseillers intervenants</div><div id="bar-cms-conum" class="bar-list"></div></div>
+      <div class="card cn-only"><div class="card-title"><span class="dot" style="background:var(--blue)"></span>Conseillers intervenants</div><div id="bar-cms-conum" class="bar-list"></div></div>
       <div class="card"><div class="card-title"><span class="dot" style="background:var(--orange)"></span>Thématiques</div><div id="bar-cms-thema" class="bar-list"></div></div>
     </div>
     <div class="g2">
@@ -915,7 +918,7 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
 
   <!-- ATELIERS -->
   <div id="panel-ateliers" class="panel">
-    <div class="frow"><label>Conseiller :</label><select id="sel-atl-conum-global" onchange="renderAteliers()" style="background:var(--s2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer"><option value="">— Tous les conseillers —</option></select><div class="year-chips" id="year-chips-atl" style="margin-left:auto"></div></div>
+    <div class="frow cn-only"><label>Conseiller :</label><select id="sel-atl-conum-global" onchange="renderAteliers()" style="background:var(--s2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer"><option value="">— Tous les conseillers —</option></select><div class="year-chips" id="year-chips-atl" style="margin-left:auto"></div></div>
     <div class="g5" id="kpi-ateliers"></div>
     <div class="g2">
       <div class="card"><div class="card-title"><span class="dot" style="background:var(--cyan)"></span>Évolution mensuelle des ateliers</div><canvas id="ch-atl-evol" style="max-height:260px"></canvas></div>
@@ -1028,7 +1031,7 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
             <tbody id="tbody-act-cms"></tbody></table>
           </div>
         </div>
-        <div class="card g1">
+        <div class="card g1 cn-only">
           <div class="card-title"><span class="dot" style="background:var(--purple)"></span>Réalisés vs Non réalisés — par conseiller</div>
           <div style="overflow-x:auto">
             <table class="tbl sortable" id="tbl-act-conum-tbl"><thead><tr>
@@ -1465,8 +1468,8 @@ function deriveActionsFromData(){
 // figé sur l'affectation du moment il l'appliquait à cinq ans d'historique.
 function applyConumAttrib(arr){
   const base=arr||[];
-  attribuerConum(base);
-  ORI_EXCL=conseillersConnus(base);
+  if(VUE_CMS){anonymiserAgents(base);ORI_EXCL=new Set();}
+  else{attribuerConum(base);ORI_EXCL=conseillersConnus(base);}
   base.forEach(r=>{
     if(r.date_demande&&r.date_action){const t=bizDays(new Date(r.date_demande),new Date(r.date_action));r.delai=(t===null||t<0)?null:t;}
     else r.delai=null;
@@ -1501,8 +1504,40 @@ let DATA=[], dataSource='embedded', importMeta=null;
 
 
 // STOCKAGE — localStorage + IndexedDB (fallback pour gros volumes)
-const LS_KEY='gdin_data_v3', LS_META='gdin_meta_v3';
-const IDB_NAME='gdin_idb_v1';
+// Vue « CMS seulement » (AG-011) : `index.html?vue=cms`. Base, clés et IndexedDB séparées de la
+// vue complète : aucun chemin de ce mode ne lit ni n'écrit les clés du mode complet.
+// Ce n'est pas un contrôle d'accès : retirer le paramètre rend la vue complète.
+const VUE_CMS=new URLSearchParams(location.search).get('vue')==='cms';
+const VUE_CMS_ONGLETS_MASQUES=new Set(['par-conum','rapport','fiabilite']);
+const LS_KEY=VUE_CMS?'gdin_cms_data':'gdin_data_v3', LS_META=VUE_CMS?'gdin_cms_meta':'gdin_meta_v3';
+const IDB_NAME=VUE_CMS?'gdin_cms_idb_v1':'gdin_idb_v1';
+function reduireVueCms(records){if(VUE_CMS)anonymiserAgents(records);return records;}
+if(VUE_CMS){
+  document.body.classList.add('vue-cms');
+  document.title='GDIN — Vue CMS';
+  const lg=document.querySelector('.sb-logo');
+  if(lg){const b=document.createElement('span');b.className='vue-cms-badge';b.textContent='Vue CMS';b.title='Vue par CMS : aucun conseiller n\'est enregistré dans ce mode';lg.appendChild(b);}
+  const f=document.getElementById('import-conum-filter');if(f&&f.parentElement)f.parentElement.style.display='none';
+  // Colonnes et tuiles « conseiller » créées par les rendus : masquées à chaque mise à jour du DOM.
+  let _mcEnCours=false;
+  const masquerConseillers=()=>{
+    if(_mcEnCours)return;_mcEnCours=true;
+    try{
+      document.querySelectorAll('table').forEach(t=>{
+        [...t.querySelectorAll('thead th')].forEach((th,i)=>{
+          if(!/^conseillers?( principal)?$/i.test(th.textContent.replace(/[⇅↕\s]+$/,'').trim()))return;
+          t.querySelectorAll('tr').forEach(tr=>{const c=tr.children[i];if(c&&c.style.display!=='none')c.style.display='none';});
+        });
+      });
+      document.querySelectorAll('.kpi').forEach(k=>{
+        const l=(k.querySelector('.kpi-label')||{}).textContent||'';
+        if(/conseillers? actifs|cn principal/i.test(l)&&k.style.display!=='none')k.style.display='none';
+      });
+    }finally{_mcEnCours=false;}
+  };
+  new MutationObserver(masquerConseillers).observe(document.body,{childList:true,subtree:true});
+  masquerConseillers();
+}
 // Un import qui se fige après « N enregistrements », sans message, vient d'ici :
 // saveToStorage() attend _idbPut(), qui attend _idbOpen(). Une ouverture sans
 // réponse — autre onglet bloquant la version, navigation privée, stockage
@@ -1588,7 +1623,7 @@ async function _idbDel(...keys){
 // réinitialisation (epoch) invalide celles qui sont encore en attente — une
 // vieille écriture ne peut ni ressusciter une base effacée, ni écraser un
 // import plus récent.
-const LS_SNAP='gdin_snap_v4', SCHEMA_VERSION=2;
+const LS_SNAP=VUE_CMS?'gdin_cms_snap_v1':'gdin_snap_v4', SCHEMA_VERSION=2;
 let _storageEpoch=0,_storageQueue=Promise.resolve(),_derniereRev=0;
 function _enfile(fn){const p=_storageQueue.then(fn);_storageQueue=p.catch(()=>{});return p;}
 function _supprimerAnciennesCles(){try{localStorage.removeItem(LS_KEY);localStorage.removeItem(LS_META);}catch(e){}return _idbDel(LS_KEY,LS_META);}
@@ -1927,6 +1962,7 @@ function makeBarList(el,data,color='blue',n=9){
 
 // TABS
 function switchTab(id,btn){
+  if(VUE_CMS&&VUE_CMS_ONGLETS_MASQUES.has(id)){id='global';btn=document.querySelector('.tab[onclick*="switchTab(\'global\'"]')||btn;}
   const wasAtelier=document.getElementById('panel-ateliers').classList.contains('active');
   if(id==='ateliers'&&!wasAtelier){
     document.getElementById('typeFilter').value='Atelier';
@@ -3069,7 +3105,7 @@ async function handleAutoImport(file,opts){
             bar.style.width='100%';msg.textContent=`${result.records.length} enregistrements`;
             setTimeout(()=>{
               prog.style.display='none';
-              pendingData={records:result.records,filename:file.name,date_fichier:dateCivileParis(file.lastModified),warnings:result.warnings,stats:result.stats,reset:reinitialiser};
+              pendingData={records:reduireVueCms(result.records),filename:file.name,date_fichier:dateCivileParis(file.lastModified),warnings:result.warnings,stats:result.stats,reset:reinitialiser};
               confirmImport();
             },400);
           }catch(err){
@@ -3148,7 +3184,7 @@ function handleFileSelect(file){
           result=parseXlsText(e.target.result);
         }
         bar.style.width='100%';msg.textContent=`${result.records.length} enregistrements`;
-        setTimeout(()=>{prog.style.display='none';pendingData={records:result.records,filename:file.name,date_fichier:dateCivileParis(file.lastModified),warnings:result.warnings,stats:result.stats};confirmImport();},400);
+        setTimeout(()=>{prog.style.display='none';pendingData={records:reduireVueCms(result.records),filename:file.name,date_fichier:dateCivileParis(file.lastModified),warnings:result.warnings,stats:result.stats};confirmImport();},400);
       }catch(err){
         prog.style.display='none';
         document.getElementById('import-error').style.display='block';
@@ -3529,12 +3565,12 @@ function refreshAll(){
 function exportCSV(){
   const d=getFiltered();
   if(!d.length){alert('Aucune donnée filtrée à exporter.');return;}
-  const cols=['Date demande','Date action','Conseiller','CMS','Commune','Thématiques',"Type d'action",'Orienteur'];
+  const cols=['Date demande','Date action',...(VUE_CMS?[]:['Conseiller']),'CMS','Commune','Thématiques',"Type d'action",'Orienteur'];
   const header=cols.join(';');
   const rows=d.map(r=>[
     r.date_demande||'',
     r.date_action||'',
-    r.conum||'',
+    ...(VUE_CMS?[]:[r.conum||'']),
     r.cms||'',
     r.commune||'',
     (r.themas||[]).join('/'),
@@ -3569,6 +3605,7 @@ const DIAPO_SLIDES=[
   {id:'rapport',   title:'Rapport individuel',  icon:'📋'},
   {id:'bilan',     title:'Bilan & Perspectives',icon:'✦'},
 ];
+if(VUE_CMS)['par-conum','rapport'].forEach(id=>{const i=DIAPO_SLIDES.findIndex(x=>x.id===id);if(i>=0)DIAPO_SLIDES.splice(i,1);});
 let diapoIdx=0;
 let diapoActive=false;
 let diapoCms=''; // CMS sélectionné au lancement du diapo
@@ -4095,7 +4132,7 @@ function renderAteliers(){
   const topThemaN=themas[0]?.[1]||0;
 
   function kpiAtl(val,label,sub,color){
-    return `<div style="background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:24px 20px;text-align:center;border-top:3px solid ${color};container-type:inline-size">
+    return `<div class="${label==='Conseillers'?'cn-only':''}" style="background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:24px 20px;text-align:center;border-top:3px solid ${color};container-type:inline-size">
       <div class="nb-anime" style="font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:500;color:${color};line-height:1">${val}</div>
       <div style="font-size:12px;font-weight:600;color:var(--text);margin-top:10px;text-transform:uppercase;letter-spacing:.8px">${label}</div>
       <div style="font-size:10px;color:var(--muted);margin-top:4px">${sub}</div>

@@ -2368,3 +2368,54 @@ test.describe('Export CSV — désignation du filtre (jeu FICTIF)', () => {
     expect(e.nom).toMatch(/^GDIN_export_tous-types_toutes-annees_/);
   });
 });
+
+// ── Vue « CMS seulement » (AG-011, 24/12/2026) ────────────────────────
+// Données fictives ; l'import passe par la vraie voie (fichier XLSX → handleAutoImport).
+test.describe('Vue CMS seulement (?vue=cms)', () => {
+  const NOMS = ['Dupont Jean', 'Martin Lucie'];
+  const RECS = [...TEST_RECORDS, { ...TEST_RECORDS[0], id_demande: '004', orienteur: 'Martin Lucie', date_demande: '2025-06-02', date_action: '2025-06-03' }];
+  const URL_CMS = PAGE_URL + (PAGE_URL.includes('?') ? '&' : '?') + 'vue=cms';
+
+  test('aucun nom de conseiller en base ni à l\'écran, base complète intacte, onglets nominatifs masqués', async ({ page }) => {
+    // 1. Vue complète : une base avec les noms existe déjà dans ce navigateur.
+    await loadFresh(page); await dismissLanding(page); await importerRecords(page, RECS);
+    const baseComplete = await page.evaluate(() => localStorage.getItem('gdin_snap_v4'));
+    expect(baseComplete).toContain('Dupont Jean');
+
+    // 2. Vue CMS dans le même navigateur : même import, base séparée.
+    await page.goto(URL_CMS);
+    await page.waitForFunction(() => typeof window.switchTab === 'function', { timeout: 15000 });
+    await page.waitForFunction(() => document.body.classList.contains('vue-cms'));
+    await page.waitForFunction(() => { const b = document.getElementById('import-banner'); return b && b.style.display === 'block'; }, { timeout: 15000 });
+    await dismissLanding(page);
+    await importerRecords(page, RECS, 'cms.xlsx');
+
+    const etat = await page.evaluate(() => ({
+      cle: Object.keys(localStorage).filter(k => /gdin/.test(k)).sort(),
+      cms: localStorage.getItem('gdin_cms_snap_v1') || '',
+      complete: localStorage.getItem('gdin_snap_v4'),
+      n: DATA.length,
+      orienteurs: orienteursExternes(DATA, ORI_EXCL).map(x => x.join(':')).join('|'),
+    }));
+    expect(etat.cle).toContain('gdin_cms_snap_v1');
+    for (const nom of NOMS) expect(etat.cms).not.toContain(nom);
+    expect(etat.complete).toBe(baseComplete);                // aucune écriture dans la base complète
+    expect(etat.n).toBe(RECS.length);
+    expect(etat.orienteurs).toBe('CAF:1|Mairie:1|Pôle Emploi:1'); // « Martin Lucie » (conseillère) reste exclue
+
+    // 3. Aucun nom sur les onglets restants ; les onglets nominatifs sont masqués.
+    for (const id of ['global', 'evolution', 'par-cms', 'orienteurs', 'ateliers', 'etats']) {
+      await page.evaluate((id) => switchTab(id, document.querySelector(`.tab[onclick*="switchTab('${id}'"]`)), id);
+      const texte = await page.evaluate(() => document.querySelector('.panel.active').innerText);
+      for (const nom of NOMS) expect(texte, id).not.toContain(nom);
+    }
+    for (const id of ['par-conum', 'rapport', 'fiabilite']) {
+      await expect(page.locator(`.tab[onclick*="switchTab('${id}'"]`).first()).toBeHidden();
+    }
+    // 4. La vue complète, rechargée sans paramètre, retrouve ses noms.
+    await page.goto(PAGE_URL);
+    await page.waitForFunction(() => typeof window.switchTab === 'function', { timeout: 15000 });
+    await page.waitForFunction(() => dataSource === 'imported', { timeout: 15000 });
+    expect(await page.evaluate(() => JSON.stringify(DATA).includes('Dupont Jean'))).toBe(true);
+  });
+});

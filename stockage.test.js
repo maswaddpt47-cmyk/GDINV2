@@ -75,7 +75,7 @@ function magasins({ refusLS = false, refusIDB = false } = {}) {
     },
   };
   const contexte = vm.createContext({
-    console, setTimeout, clearTimeout, retirerMotifs, LS_KEY:OLD, LS_META:META,
+    console, setTimeout, clearTimeout, retirerMotifs, LS_KEY:OLD, LS_META:META, VUE_CMS:false,
     IDB_DELAI_MAX:500,
     localStorage:{
       getItem:k => ls.has(k) ? ls.get(k) : null,
