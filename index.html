@@ -60,7 +60,8 @@ body.light-mode{
   --sh1:0 1px 4px rgba(0,0,0,.1);
   --sh2:0 8px 24px rgba(0,0,0,.1);
 }
-/* Thème clair : les tuiles et cartes avaient des contours blancs/translucides, invisibles sur fond clair. */
+/* Contours des tuiles et cartes : trop discrets (blanc à 7 %) dans les deux thèmes. */
+body:not(.light-mode) .kpi,body:not(.light-mode) .card{border-color:rgba(255,255,255,.2)}
 body.light-mode .kpi,body.light-mode .card{background:#fff;border-color:rgba(13,18,32,.2);box-shadow:0 1px 6px rgba(13,18,32,.1)}
 /* ── Reset & Base ── */
 *{margin:0;padding:0;box-sizing:border-box}
