@@ -12,7 +12,8 @@ const {
   evolutionParAnnee, basculerAnnee, orienteursExternes, lignesOrienteur, compterOrienteursExternes, mentionAttribution, indicateursFiabilite, decouperNombre, formaterCommeNombre, defautsSaisie, syntheseFiabilite, niveauFiabilite,
   formatResumeImport, normCommuneKey, comblerConum, normKeySouple, CMS_MAP_RAW,
   rattacherCommune, COMMUNES_47,
-  releveControle, comparerRecompte, tauxRecompte,
+  releveControle, comparerRecompte, tauxRecompte, anonymiserAgents,
+  conseillersConnus,
 } = require('./gdin-pure.js');
 
 describe('releveControle — contrôle guidé sur données fictives', () => {
@@ -1853,5 +1854,41 @@ describe('désignation du filtre dans l\'export CSV', () => {
     assert.match(e.nom, /^GDIN_export_Orientation-vers-un-tiers_toutes-annees_du-\?_au-\?\.csv$/);
     assert.match(e.lignes[0], /période du \? au \?/);
     assert.doesNotMatch(enteteExportCSV({ ...base, type: 'Démarche à l\'été / test' }).nom, /[ éà'\/]/);
+  });
+});
+
+describe('anonymiserAgents — vue CMS seulement (AG-011)', () => {
+  const lignes = () => ([
+    { cms: 'CMS Test A', conum: 'DU TEST Alice', orienteur: 'DU TEST Bob', conum_origine: 'source' },
+    { cms: 'CMS Test A', conum: 'DU TEST Bob', orienteur: 'Assistante sociale X', conum_origine: 'source' },
+    { cms: 'CMS Test B', conum: '', orienteur: 'DU TEST Alice', conum_origine: '' },
+    { cms: 'CMS Test B', conum: 'DU TEST Alice', orienteur: '', conum_origine: 'deduit', conum_deduit: true },
+  ]);
+  it('ne laisse aucun nom de conseiller, ni en conseiller ni en référent', () => {
+    const l = lignes();
+    anonymiserAgents(l);
+    assert.ok(!JSON.stringify(l).includes('DU TEST'));
+    assert.ok(l.every(r => r.conum === '' && r.conum_origine === '' && r.conum_deduit === false));
+  });
+  it('garde un référent qui n\'est pas conseiller', () => {
+    const l = lignes();
+    anonymiserAgents(l);
+    assert.equal(l[1].orienteur, 'Assistante sociale X');
+  });
+  it('ne change pas les orienteurs externes comptés (contrepreuve : sans l\'exclusion, le compte bouge)', () => {
+    const avant = lignes();
+    const exclus = conseillersConnus(avant);
+    const attendu = orienteursExternes(avant, exclus);
+    const apres = lignes();
+    anonymiserAgents(apres);
+    assert.deepEqual(orienteursExternes(apres, new Set()), attendu);
+    assert.notDeepEqual(orienteursExternes(avant, new Set()), attendu);
+  });
+  it('est idempotent', () => {
+    const l = lignes();
+    anonymiserAgents(l);
+    const copie = JSON.stringify(l);
+    anonymiserAgents(l);
+    assert.equal(JSON.stringify(l), copie);
   });
 });

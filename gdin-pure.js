@@ -889,6 +889,24 @@ function conseillersConnus(records){
   return s;
 }
 
+// Vue « CMS seulement » (AG-011, 24/12/2026) : retire des lignes toute identité d'agent AVANT
+// stockage. Le référent qui est lui-même conseiller est écarté (champ vidé) : orienteursExternes
+// l'excluait déjà, les comptages d'orienteurs ne bougent donc pas. Un référent qui n'est pas un
+// conseiller (travailleur social, partenaire) est conservé. Idempotent ; `connus` peut être
+// passé pour réutiliser la liste d'un import précédent.
+function anonymiserAgents(records,connus){
+  const agents=connus||conseillersConnus(records);
+  let conum=0,referents=0;
+  (records||[]).forEach(r=>{
+    if(!r)return;
+    if(r.conum){r.conum='';conum++;}
+    r.conum_origine='';r.conum_deduit=false;
+    const o=String(r.orienteur||'').trim();
+    if(o&&agents.has(o)){r.orienteur='';referents++;}
+  });
+  return{conum,referents};
+}
+
 // { parAnnee: {'<cms>|<année>': nom}, global: {'<cms>': nom} }
 // Le majoritaire l'emporte ; à égalité, le premier rencontré, pour que deux
 // exécutions sur le même fichier donnent le même résultat.
@@ -1618,6 +1636,6 @@ if(typeof module!=='undefined'){
     esc,demojibakeUtf16,normCommuneKey,communesCanoniques,comblerConum,normKeySouple,rattacherCommune,COMMUNES_47,excelDate,parseXlsText,parseRows,mapColonnes,normHeader,formatResumeImport,estAtelier,cleSessionAtelier,compterSessionsAtelier,statsAteliers,numeroterParticipants,numeroterLignes,cleBaseAction,neutraliserFormule,celluleCSV,categorieEtat,repartitionEtats,filtrerParType,evolutionAnnuelle,evolutionParAnnee,basculerAnnee,orienteursExternes,lignesOrienteur,compterOrienteursExternes,mentionAttribution,SEUIL_ATTRIBUTION_DEDUITE,deriverActions,delaisParDemande,reactivite48,dansPeriode,tauxRealisation,retirerMotifs,baseAncienne,completerRangs,fusionnerImport,CHAMPS_MUTABLES,ORIGINES_CONUM,cleFusion,conseillersConnus,deriverAttributionCms,attribuerConum,couleurConum,indicateursFiabilite,defautsSaisie,syntheseFiabilite,niveauFiabilite,TYPE_ATELIER,ETAT_MAP,TYPE_EXCLUS,TYPE_CYCLE_PASS,ECARTER_SANS_CMS,
     typeColor,pct,monthLabel,count,countEntries,countThemas,lignesAvecThemas,countTypes,
     parseDt,dayDiff,bizDays,decisionBalayage,voisinOnglet,dateCivileParis,dateFichierRetenue,libelleDateFichier,enteteExportCSV,
-    normEtat,isRealisee,countDemandes,dateFr,mentionRevisabilite,decouperNombre,formaterCommeNombre,cleDoublon,compterDoublons,moisDeLaPeriode,libelleLignes,LIBELLE_LIGNES,
+    normEtat,isRealisee,countDemandes,dateFr,mentionRevisabilite,decouperNombre,formaterCommeNombre,cleDoublon,compterDoublons,moisDeLaPeriode,libelleLignes,LIBELLE_LIGNES,anonymiserAgents,
   };
 }
