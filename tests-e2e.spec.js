@@ -2418,4 +2418,22 @@ test.describe('Vue CMS seulement (?vue=cms)', () => {
     await page.waitForFunction(() => dataSource === 'imported', { timeout: 15000 });
     expect(await page.evaluate(() => JSON.stringify(DATA).includes('Dupont Jean'))).toBe(true);
   });
+
+  test('lien par CMS (&c=) : les autres CMS ne sont jamais enregistrés, aucun nom de conseiller', async ({ page }) => {
+    await page.goto(URL_CMS + '&c=marmande');
+    await page.waitForFunction(() => document.body.classList.contains('vue-cms'));
+    await dismissLanding(page);
+    await importerRecords(page, RECS, 'cms.xlsx');
+    const e = await page.evaluate(() => ({
+      n: DATA.length,
+      lieux: [...new Set(DATA.map(r => r.lieu_raw))].join('|'),
+      stock: Object.keys(localStorage).filter(k => /gdin/.test(k)).map(k => localStorage.getItem(k)).join(''),
+      cles: Object.keys(localStorage).filter(k => /gdin_cms_snap/.test(k)),
+    }));
+    expect(e.n).toBe(1);
+    expect(e.lieux).toBe('CMS Marmande');
+    expect(e.stock).not.toContain('CMS Agen');
+    for (const nom of NOMS) expect(e.stock).not.toContain(nom);
+    expect(e.cles).toEqual(['gdin_cms_snap_v1_marmande']);
+  });
 });

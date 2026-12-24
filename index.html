@@ -1509,14 +1509,26 @@ let DATA=[], dataSource='embedded', importMeta=null;
 // Ce n'est pas un contrôle d'accès : retirer le paramètre rend la vue complète.
 const VUE_CMS=new URLSearchParams(location.search).get('m')==='c47-k7q2x';
 const VUE_CMS_ONGLETS_MASQUES=new Set(['global','evolution','orienteurs','territoire','ateliers','etats','par-conum','rapport','fiabilite']);
-const LS_KEY=VUE_CMS?'gdin_cms_data':'gdin_data_v3', LS_META=VUE_CMS?'gdin_cms_meta':'gdin_meta_v3';
-const IDB_NAME=VUE_CMS?'gdin_cms_idb_v1':'gdin_idb_v1';
-function reduireVueCms(records){if(VUE_CMS)anonymiserAgents(records);return records;}
+// Lien par CMS : `&c=Montanou` ne garde, à l'import, que les lignes dont le lieu ou le CMS contient ce mot
+// (sans accent ni casse). Les autres CMS ne sont jamais enregistrés ; une base distincte par lien.
+const _sansAccent=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const VUE_CMS_FILTRE=VUE_CMS?_sansAccent(new URLSearchParams(location.search).get('c')):'';
+const _sfx=VUE_CMS_FILTRE?'_'+VUE_CMS_FILTRE.replace(/[^a-z0-9]/g,''):'';
+const LS_KEY=VUE_CMS?'gdin_cms_data'+_sfx:'gdin_data_v3', LS_META=VUE_CMS?'gdin_cms_meta'+_sfx:'gdin_meta_v3';
+const IDB_NAME=VUE_CMS?'gdin_cms_idb_v1'+_sfx:'gdin_idb_v1';
+function reduireVueCms(records){
+  if(!VUE_CMS)return records;
+  anonymiserAgents(records,conseillersConnus(records)); // les conseillers se reconnaissent sur toute la base, avant de filtrer
+  if(!VUE_CMS_FILTRE)return records;
+  const gardees=records.filter(r=>_sansAccent((r.lieu_raw||'')+' '+(r.cms||'')).includes(VUE_CMS_FILTRE));
+  if(!gardees.length)alert('Aucune ligne de ce fichier ne concerne « '+VUE_CMS_FILTRE+' » : rien n\'est importé.');
+  return gardees;
+}
 if(VUE_CMS){
   document.body.classList.add('vue-cms');
   document.title='GDIN — Vue CMS';
   const lg=document.querySelector('.sb-logo');
-  if(lg){const b=document.createElement('span');b.className='vue-cms-badge';b.textContent='Vue CMS';b.title='Vue par CMS : aucun conseiller n\'est enregistré dans ce mode';lg.appendChild(b);}
+  if(lg){const b=document.createElement('span');b.className='vue-cms-badge';b.textContent=VUE_CMS_FILTRE?'Vue CMS · '+VUE_CMS_FILTRE:'Vue CMS';b.title='Vue par CMS : aucun conseiller n\'est enregistré dans ce mode';lg.appendChild(b);}
   const f=document.getElementById('import-conum-filter');if(f&&f.parentElement)f.parentElement.style.display='none';
   window.addEventListener('load',()=>setTimeout(()=>switchTab('par-cms'),0));
   // Colonnes et tuiles « conseiller » créées par les rendus : masquées à chaque mise à jour du DOM.
@@ -1624,7 +1636,7 @@ async function _idbDel(...keys){
 // réinitialisation (epoch) invalide celles qui sont encore en attente — une
 // vieille écriture ne peut ni ressusciter une base effacée, ni écraser un
 // import plus récent.
-const LS_SNAP=VUE_CMS?'gdin_cms_snap_v1':'gdin_snap_v4', SCHEMA_VERSION=2;
+const LS_SNAP=VUE_CMS?'gdin_cms_snap_v1'+_sfx:'gdin_snap_v4', SCHEMA_VERSION=2;
 let _storageEpoch=0,_storageQueue=Promise.resolve(),_derniereRev=0;
 function _enfile(fn){const p=_storageQueue.then(fn);_storageQueue=p.catch(()=>{});return p;}
 function _supprimerAnciennesCles(){try{localStorage.removeItem(LS_KEY);localStorage.removeItem(LS_META);}catch(e){}return _idbDel(LS_KEY,LS_META);}
