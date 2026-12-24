@@ -1504,10 +1504,10 @@ let DATA=[], dataSource='embedded', importMeta=null;
 
 
 // STOCKAGE — localStorage + IndexedDB (fallback pour gros volumes)
-// Vue « CMS seulement » (AG-011) : `index.html?vue=cms`. Base, clés et IndexedDB séparées de la
+// Vue « CMS seulement » (AG-011) : `index.html?m=c47-k7q2x` (jeton peu évident, pas un secret : le code est public). Base, clés et IndexedDB séparées de la
 // vue complète : aucun chemin de ce mode ne lit ni n'écrit les clés du mode complet.
 // Ce n'est pas un contrôle d'accès : retirer le paramètre rend la vue complète.
-const VUE_CMS=new URLSearchParams(location.search).get('vue')==='cms';
+const VUE_CMS=new URLSearchParams(location.search).get('m')==='c47-k7q2x';
 const VUE_CMS_ONGLETS_MASQUES=new Set(['global','evolution','orienteurs','territoire','ateliers','etats','par-conum','rapport','fiabilite']);
 const LS_KEY=VUE_CMS?'gdin_cms_data':'gdin_data_v3', LS_META=VUE_CMS?'gdin_cms_meta':'gdin_meta_v3';
 const IDB_NAME=VUE_CMS?'gdin_cms_idb_v1':'gdin_idb_v1';

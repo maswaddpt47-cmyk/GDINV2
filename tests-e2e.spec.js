@@ -2374,7 +2374,7 @@ test.describe('Export CSV — désignation du filtre (jeu FICTIF)', () => {
 test.describe('Vue CMS seulement (?vue=cms)', () => {
   const NOMS = ['Dupont Jean', 'Martin Lucie'];
   const RECS = [...TEST_RECORDS, { ...TEST_RECORDS[0], id_demande: '004', orienteur: 'Martin Lucie', date_demande: '2025-06-02', date_action: '2025-06-03' }];
-  const URL_CMS = PAGE_URL + (PAGE_URL.includes('?') ? '&' : '?') + 'vue=cms';
+  const URL_CMS = PAGE_URL + (PAGE_URL.includes('?') ? '&' : '?') + 'm=c47-k7q2x';
 
   test('aucun nom de conseiller en base ni à l\'écran, base complète intacte, seul « Par CMS » reste', async ({ page }) => {
     // 1. Vue complète : une base avec les noms existe déjà dans ce navigateur.

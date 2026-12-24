@@ -280,7 +280,7 @@ conseiller : proposée le 09/12/2026, **en attente** (gardée en piste par l'uti
 Taux par conseiller dépendants de la déduction CMS (34 % déduits). À faire avant de coder : bloc AGORA
 (critère 7), définition à trancher (sans n° de demande = non rattachable ; contact récent sans suite possible).
 
-**Vue « CMS seulement » par URL (`?vue=cms`)** : demande de la cheffe de l'utilisateur (24/12/2026). **Codée le
+**Vue « CMS seulement » par URL (`?m=c47-k7q2x`, jeton peu évident, pas un contrôle d'accès ; seul l'onglet « Par CMS » reste, 24/12/2026)** : demande de la cheffe de l'utilisateur (24/12/2026). **Codée le
 24/12/2026 sur « n'attends pas, vas-y »**, selon l'amendement de Codex (AG-011, `85af963`, bloc resté ouvert : l'utilisateur
 tranche avec sa cheffe). `anonymiserAgents` (`gdin-pure.js`) vide conseiller et référents-conseillers avant tout
 stockage ; clés `gdin_cms_*` et IndexedDB séparées (aucun chemin ne touche la base complète) ; onglets Par conseiller,
