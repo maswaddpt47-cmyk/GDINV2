@@ -174,7 +174,15 @@ autrement.
 
 ## Blocs ouverts
 
-_Aucun bloc ouvert._
+## AG-011 — Vue « CMS seulement » par URL (?vue=cms) — ouvert le 24/12/2026
+**Auteur** : session Claude, demande de l'utilisateur (sa cheffe veut ouvrir le dashboard aux collègues sans qu'ils se comparent) — lu sur `b478e40`
+**Proposition** : paramètre d'URL `index.html?vue=cms` (raccourci donné aux collègues). Il masque les onglets et filtres par conseiller (Par conseiller, Orienteurs, tableaux nominatifs, Rapport/diapo par conseiller) et **supprime le conseiller à l'import** dans ce mode (`parseRows`), pour qu'aucune base de ce navigateur ne porte de nom. Base séparée : clé de stockage propre au mode CMS.
+**Critère déclencheur** : 1 (contrat d'import entre `gdin-pure.js` et `index.html`, format de stockage) ; données personnelles et accès : contradicteur Codex (`CLAUDE.md`, 06/10/2026). Pas de changement de chiffre : les totaux par CMS ne doivent pas bouger, à démontrer.
+**Contradicteur** : Codex (bloc de Claude) — MD-LIB `agora.md` §12
+**Ce que ça engage** : une seconde forme de base (sans conseiller, donc sans attribution déduite ni fiabilité par personne) ; une clé de stockage de plus ; l'idée que « CMS seulement » protège quelqu'un alors que ce n'est qu'un raccourci.
+**Non vérifié par l'auteur** : (1) que tous les écrans, CR et diapos hors vue conseiller se calculent correctement sans `conum` (Rapport, États, Fiabilité, Territoire, ateliers) ; (2) que `?vue=cms` ne peut pas lire la base complète de la même origine si la clé est partagée ; (3) la contournabilité : retirer le paramètre et réimporter redonne tout, ce qu'on accepte (but : éviter la comparaison entre collègues, pas bloquer un intrus) ; (4) ce que la cheffe veut voir : accompagnements, rendez-vous annulés / « lapins », orientations des travailleurs sociaux du CMS et orientations extérieures, thématiques — existence et fiabilité de chacun dans l'export non vérifiées.
+**Si personne ne répond, je fais quoi ?** Je prototype dans le conteneur sur données fictives, sans publier le code sur `main` avant ta lecture de la réponse ou ta décision explicite ; la vue reste inactive tant qu'elle n'est pas publiée.
+**Où regarder** : `gdin-pure.js:546` (`parseRows`), `gdin-pure.js:921` (`attribuerConum`), `index.html:1591` (`LS_SNAP`), `index.html:579-624` (onglets)
 
 ---
 
