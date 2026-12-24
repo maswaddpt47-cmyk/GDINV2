@@ -56,3 +56,18 @@ describe('cache-busting au déploiement', () => {
     );
   });
 });
+
+describe('copie de la vue CMS dans un sous-dossier (24/12/2026)', () => {
+  const DOSSIER = 'w8k3p7';
+  it('le workflow et index.html désignent le même sous-dossier', () => {
+    assert.ok(WORKFLOW.includes('mkdir ' + DOSSIER), 'le workflow ne crée pas le dossier');
+    assert.ok(HTML.includes("'/" + DOSSIER + "/'"), "index.html ne reconnaît pas le dossier");
+  });
+  it('la copie repointe les 6 assets vers le dossier parent, sans rien casser d\'autre', () => {
+    const motif = /(<(?:script src|link rel="stylesheet" href)=")(gdin-pure\.js|vendor\/)/g;
+    const copie = HTML.replace(motif, '$1../$2');
+    assert.equal((copie.match(/(?:src|href)="\.\.\/(?:gdin-pure\.js|vendor\/)/g) || []).length, (HTML.match(motif) || []).length);
+    assert.ok((HTML.match(motif) || []).length >= 6);
+    assert.equal(copie.replace(/\.\.\//g, ''), HTML.replace(/\.\.\//g, ''));
+  });
+});

@@ -1507,7 +1507,9 @@ let DATA=[], dataSource='embedded', importMeta=null;
 // Vue « CMS seulement » (AG-011) : `index.html?m=c47-k7q2x` (jeton peu évident, pas un secret : le code est public). Base, clés et IndexedDB séparées de la
 // vue complète : aucun chemin de ce mode ne lit ni n'écrit les clés du mode complet.
 // Ce n'est pas un contrôle d'accès : retirer le paramètre rend la vue complète.
-const VUE_CMS=new URLSearchParams(location.search).get('m')==='c47-k7q2x';
+// Deux entrées : `?m=<jeton>` sur la page principale, ou la copie publiée au déploiement dans le sous-dossier discret `w8k3p7/`
+// (workflow deploy.yml, verrouillé par deploy.test.js).
+const VUE_CMS=new URLSearchParams(location.search).get('m')==='c47-k7q2x'||location.pathname.includes('/w8k3p7/');
 const VUE_CMS_ONGLETS_MASQUES=new Set(['global','evolution','orienteurs','territoire','ateliers','etats','par-conum','rapport','fiabilite']);
 // Lien par CMS : `&c=Montanou` ne garde, à l'import, que les lignes dont le lieu ou le CMS contient ce mot
 // (sans accent ni casse). Les autres CMS ne sont jamais enregistrés ; une base distincte par lien.
@@ -1530,7 +1532,7 @@ if(VUE_CMS){
   const lg=document.querySelector('.sb-logo');
   if(lg){const b=document.createElement('span');b.className='vue-cms-badge';b.textContent=VUE_CMS_FILTRE?'Vue CMS · '+VUE_CMS_FILTRE:'Vue CMS';b.title='Vue par CMS : aucun conseiller n\'est enregistré dans ce mode';lg.appendChild(b);}
   const f=document.getElementById('import-conum-filter');if(f&&f.parentElement)f.parentElement.style.display='none';
-  window.addEventListener('load',()=>setTimeout(()=>switchTab('par-cms'),0));
+  window.addEventListener('load',()=>setTimeout(()=>switchTab('par-cms',document.querySelector('.tab[onclick*="switchTab(\'par-cms\'"]')),0));
   // Colonnes et tuiles « conseiller » créées par les rendus : masquées à chaque mise à jour du DOM.
   let _mcEnCours=false;
   const masquerConseillers=()=>{

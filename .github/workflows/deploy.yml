@@ -69,6 +69,14 @@ jobs:
           sed -i -E 's#(<(script src|link rel="stylesheet" href)="(gdin-pure\.js|vendor/[^"?]+))"#\1?v='"$VERSION"'"#g' index.html
           echo "Version injectée : $VERSION"
           grep -c "?v=$VERSION" index.html
+      # Vue « CMS seulement » : copie de la page dans un sous-dossier au nom discret (demande du
+      # 24/12/2026). Une seule source : la copie est produite ici, jamais commitée. Les assets
+      # pointent vers le dossier parent ; index.html reconnaît le dossier dans son adresse.
+      - name: Copier la vue CMS dans le sous-dossier discret
+        run: |
+          mkdir w8k3p7
+          sed -E 's#(<(script src|link rel="stylesheet" href)=")(gdin-pure\.js|vendor/)#\1../\3#g' index.html > w8k3p7/index.html
+          test "$(grep -cE '(src|href)="\.\./(gdin-pure\.js|vendor/)' w8k3p7/index.html)" -ge 6
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
