@@ -33,7 +33,7 @@ describe('version visible du paquet', () => {
 
   it('fabrique un vrai ZIP autonome dont le nom, la page et LISEZ-MOI concordent', () => {
     const depot = fs.mkdtempSync(path.join(os.tmpdir(), 'gdin-version-'));
-    const lancer = (cmd, args) => execFileSync(cmd, args, { cwd: depot, encoding: 'utf8' }).trim();
+    const lancer = (cmd, args, env = {}) => execFileSync(cmd, args, { cwd: depot, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
     try {
       for (const dossier of ['scripts', 'distribution', 'vendor', 'sortie']) fs.mkdirSync(path.join(depot, dossier));
       for (const fichier of ['scripts/zip-cloud.sh', 'scripts/inject-version.js', 'distribution/LISEZ-MOI.txt', 'distribution/A-LIRE-AVANT-D-OUVRIR.txt']) {
@@ -57,7 +57,7 @@ describe('version visible du paquet', () => {
       assert.equal((page.match(new RegExp(`V2\\.7 · code ${revision}`, 'g')) || []).length, 2);
       assert.match(notice, new RegExp(`Paquet : V2\\.7 — code ${revision}`));
       assert.doesNotMatch(page, /Source non empaquetée|@VERSION@|@PAQUET@/);
-      const jour = lancer('git', ['log', '-1', '--format=%cd', '--date=format-local:%d/%m/%Y', '--', 'index.html', 'gdin-pure.js', 'vendor']);
+      const jour = lancer('git', ['log', '-1', '--format=%cd', '--date=format-local:%d/%m/%Y', '--', 'index.html', 'gdin-pure.js', 'vendor'], { TZ: 'Europe/Paris' }); // même fuseau que zip-cloud.sh
       assert.ok(page.includes(`Site mis à jour le ${jour}`), 'la date du commit du code doit figurer sur la page du ZIP');
       assert.match(lancer('git', ['show', 'HEAD:index.html']), /Source non empaquetée/);
       fs.appendFileSync(path.join(depot, 'scripts/inject-version.js'), '\n// modification non committée\n');
