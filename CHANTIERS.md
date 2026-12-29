@@ -1,6 +1,6 @@
 # Chantiers — GDINV2
 
-État au **24/12/2026**, application `b478e40` (dernier ZIP remis : V1.13, `188f095`) ; depuis le 09/12 : diapo évolution mensuelle années inversées, période en mm/aaaa. Dépôt de la V1.13 dans le dossier partagé non déclaré. AG-010 clos le 22/11/2026 sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
+État au **29/12/2026**, application `df862d7` (dernier ZIP remis : V1.13, `188f095`, dépôt dans le dossier partagé non déclaré) ; depuis le 24/12 : vue CMS seulement (sous-dossier `w8k3p7/`), thème clair/sombre visible, contours des tuiles, test ZIP en heure de Paris. AG-010 et AG-011 clos sur décision de l'utilisateur. Landing, date du fichier, balayage : « Décisions à ne pas défaire ».
 Les mesures antérieures restent datées de leur relevé. Historique : `git log -p CHANTIERS.md`.
 
 **À faire en premier, dans cet ordre** (passation du 29/10/2026, changement de
@@ -280,38 +280,19 @@ conseiller : proposée le 09/12/2026, **en attente** (gardée en piste par l'uti
 Taux par conseiller dépendants de la déduction CMS (34 % déduits). À faire avant de coder : bloc AGORA
 (critère 7), définition à trancher (sans n° de demande = non rattachable ; contact récent sans suite possible).
 
-**Vue « CMS seulement » par URL (`?m=c47-k7q2x`, jeton peu évident, pas un contrôle d'accès ; seul l'onglet « Par CMS » reste ; copie publiée au déploiement dans le sous-dossier `w8k3p7/` ; lien par CMS `&c=mot` qui n'enregistre que ce CMS ; AG-011 clos ; 24/12/2026)** : demande de la cheffe de l'utilisateur (24/12/2026). **Codée le
-24/12/2026 sur « n'attends pas, vas-y »**, selon l'amendement de Codex (AG-011, `85af963`, bloc resté ouvert : l'utilisateur
-tranche avec sa cheffe). `anonymiserAgents` (`gdin-pure.js`) vide conseiller et référents-conseillers avant tout
-stockage ; clés `gdin_cms_*` et IndexedDB séparées (aucun chemin ne touche la base complète) ; onglets Par conseiller,
-Rapport, Fiabilité et sections nominatives masqués, diapos Rapport/Par conseiller retirées, CSV sans colonne
-conseiller. Vérifié sur données fictives : totaux, orienteurs externes et tableaux identiques à la vue complète (aux colonnes
-conseiller près), aucun nom nulle part, 4 mutants rejetés. **Pas de contrôle d'accès** : retirer le paramètre rend la
-vue complète. Hors V1 : Rapport par CMS, compteur de « lapins », orientations « du CMS » (décisions de l'utilisateur).
-Réserve de l'auteur : un CMS tenu par un seul conseiller le désigne quand même ; alternative : un PDF par CMS.
+**Vue « CMS seulement »** : **réalisée le 24/12/2026, AG-011 clos** (amendement Codex `85af963`). Entrées : `?m=c47-k7q2x`
+ou copie `w8k3p7/` produite par `deploy.yml` ; `&c=mot` n'enregistre que ce CMS. `anonymiserAgents` (`gdin-pure.js`) retire
+conseiller et référents-conseillers avant tout stockage ; clés `gdin_cms_*` et IndexedDB séparées ; seul « Par CMS » reste
+(carte « Top orienteurs » masquée le 29/12). **Discrétion, pas contrôle d'accès** : le code est public, un CMS à un seul
+conseiller le désigne. Hors V1 (décisions de l'utilisateur) : Rapport par CMS, « lapins », orientations « du CMS », bouton PDF.
 
-## Retests de Codex du 02/12/2026 (données fictives) — verdict partiel
+## Retests de Codex (données fictives, tous partiels : le détail est dans `git log -p CHANTIERS.md`)
 
-`f8e9e20` et `9f0e1ce` : chiffres conformes avant/après rechargement, `npm test` 375/375, aucun écart de calcul ;
-parcours navigateur non vérifiés par Codex (vérifiés depuis sur poste). **Reste à vérifier sur un poste
-habilité** : ZIP du dossier partagé, chiffres réels, réserves de l'audit XSS (origine Pages partagée).
-
-## Retest du 09/12/2026 — export CSV (verdict partiel)
-
-Codex, `85651f4`, données fictives, CI nº 248 verte : nom de fichier, 3 lignes d'en-tête, 8 colonnes, UTF-8 BOM
-conformes ; recomptage = affichage (écart 0). **Non vérifié** : ouverture dans Excel ; le CSV ne permet pas de
-recompter les demandes distinctes. Détail : `git log -p CHANTIERS.md`.
-
-## Retest du 26/12/2026 — reprise ciblée
-Version testée : aff3a36d9659a4e35d434e7a00ad1d7dcecc0b15
-Données : fictives
-Verdict : partiel
-Preuves : Codex, diff b478e406dc137c592282147f232fbc7a19bd9931..aff3a36 lu : réduction des agents et du périmètre à l'import CMS, clés localStorage et base IndexedDB distinctes, CSV CMS sans colonne conseiller, copie CMS produite par deploy.yml ; recette ZIP et format de sauvegarde du mode complet inchangés. CI du SHA exact : https://github.com/maswaddpt47-cmyk/GDINV2/actions/runs/51649751548 (#267), test, e2e et deploy réussis, aucune de ces suites relancée. Contrôle complémentaire hors dépôt sur copie isolée du SHA, Chromium 156 : 6 contrôles ciblés réussis, code retour 0, sortie entière lue ; deux vrais XLSX fictifs de 4 lignes chacun, base complète fictive de 8 lignes conservée à l'identique dans localStorage et IndexedDB ; périmètre Marmande de 6 lignes / 4 demandes, réimport des deux fichiers : 0 ajout ; affiché 6 / recompté 6 / CSV 6, écart 0, CSV à 7 colonnes sans conseiller, aucun nom des conseillers fictifs en base CMS ; reprise après fermeture complète du navigateur puis depuis IndexedDB seule, réinitialisation CMS et réimports conformes ; recette du sous-dossier w8k3p7 exécutée localement, 6 ressources HTTP 200, liens Marmande (6 lignes) et Agen Montanou (2) séparés, aucune erreur de page ou HTTP. Préparation du harnais corrigée hors dépôt (cache npm, écriture XLSX, libellé de lieu reconnu), sans changer l'application.
-Limites : accès au ZIP depuis un poste de secours CD47, contenu et version du ZIP déjà remis, dépôt effectif dans le dossier partagé et chiffres réels non vérifiés ; réserves de l'audit XSS, notamment origine partagée, non levées. La copie de déploiement a été testée localement, pas le site Pages en direct. Reprise ciblée sur la vue CMS uniquement : aucune restauration générale, ni test supplémentaire de présentation, ni contrôle d'un fichier d'usager ; les chiffres réels se contrôlent dans l'application du propriétaire, chiffres seuls. Ce constat ne vaut pas décision du propriétaire sur la référence.
-
-## Retest du 28/12/2026 — date de Paris dans le test du ZIP
-Version testée : 097861f905165634945b9df6fdf27f5485898976
-Données : fictives
-Verdict : réussi
-Preuves : Diff depuis aff3a36 limité à la passation et à version.test.js. CI https://github.com/maswaddpt47-cmyk/GDINV2/actions/runs/51977652463 réussie (test, e2e, deploy). Sous UTC, exécution isolée du lanceur et du calcul du jour du SHA sur trois commits fictifs. Le 26/12/2026 à 22 h 59 et 23 h 01 UTC donne les 26 et 27 décembre à Paris. Le 26/06/2026 à 22 h 01 UTC donne le 27 juin. Trois assertions réussies.
-Limites : Verdict limité au calcul du jour du test. Recette ZIP et imports inchangés, aucune reprise rejouée. Accès de secours CD47, chiffres réels et réserves XSS non vérifiés.
+- **02/12/2026** (`f8e9e20`, `9f0e1ce`) : chiffres conformes avant/après rechargement, 375/375, aucun écart de calcul.
+- **09/12/2026** (`85651f4`, CI nº 248) : export CSV conforme, écart 0 ; ouverture dans Excel non vérifiée.
+- **26/12/2026** (`aff3a36`, CI nº 267, partiel) : vue CMS relue et rejouée sur copie isolée (6 contrôles, Marmande 6 / Agen
+  Montanou 2, affiché = recompté = CSV, aucun nom en base CMS, reprise IndexedDB, sous-dossier `w8k3p7` en local) ; site
+  Pages en direct non testé, ne vaut pas décision du propriétaire sur la référence.
+- **28/12/2026** (`097861f`, réussi) : jour du test ZIP en heure de Paris (3 assertions, cas 22 h 59 / 23 h 01 UTC).
+- **Reste à vérifier sur un poste habilité** : ZIP du dossier partagé et version déposée, chiffres réels (dans l'application du
+  propriétaire, chiffres seuls), réserves de l'audit XSS (origine Pages partagée).
