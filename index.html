@@ -86,6 +86,10 @@ body{
 .sidebar .sb-item.active::before{content:'';position:absolute;left:-1px;top:20%;bottom:20%;width:3px;background:linear-gradient(180deg,var(--blue),var(--cyan));border-radius:0 3px 3px 0;box-shadow:0 0 8px var(--blue)}
 .sb-icon{width:15px;height:15px;flex-shrink:0;opacity:.6}
 .sidebar .sb-item.active .sb-icon{opacity:1}
+.sb-lien-cms{text-decoration:none}
+.sb-lien-nav{margin-top:auto}/* juste au-dessus du bouton thème */
+body:not(.vue-cms) .sb-lien-nav+.sb-footer{margin-top:0}
+@media(max-width:780px){.sb-lien-cms{display:none!important}}
 .sb-divider{height:1px;background:rgba(255,255,255,.04);margin:6px 8px}
 .sb-import{color:rgba(0,229,160,.5)}
 .sb-import:hover{color:var(--green)!important;background:rgba(0,229,160,.05)!important}
@@ -632,6 +636,13 @@ table.hm-joue td.hm-b{animation:hm-brique .35s cubic-bezier(.33,1,.68,1) both;an
       <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
       <span>Import données</span>
     </button>
+  </nav>
+
+  <nav class="sb-nav cn-only sb-lien-nav" style="padding-top:0">
+    <a class="sb-item sb-lien-cms" href="?m=c47-k7q2x" target="_blank" rel="noopener" title="Ouvre la vue sans aucun nom de conseiller (une base séparée, à importer à part)">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+      <span>Version CONUM</span>
+    </a>
   </nav>
 
   <div class="sb-footer">
