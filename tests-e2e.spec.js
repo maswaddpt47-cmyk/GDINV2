@@ -2412,6 +2412,8 @@ test.describe('Vue CMS seulement (?vue=cms)', () => {
     await expect(page.locator('.tab[onclick*="switchTab(\'par-cms\'"]').first()).toBeVisible();
     const texte = await page.evaluate(() => document.querySelector('.panel.active').innerText);
     for (const nom of NOMS) expect(texte).not.toContain(nom);
+    expect(texte).not.toMatch(/ORIENTEURS ACTIFS|TOP ORIENTEURS/i);          // ni la tuile ni la carte nominatives des orienteurs
+    expect(texte).toMatch(/ACCOMPAGNEMENTS/i);                                // la page est bien chargée (garde)
     // 4. La vue complète, rechargée sans paramètre, retrouve ses noms.
     await page.goto(PAGE_URL);
     await page.waitForFunction(() => typeof window.switchTab === 'function', { timeout: 15000 });

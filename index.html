@@ -1550,7 +1550,7 @@ if(VUE_CMS){
       });
       document.querySelectorAll('.kpi').forEach(k=>{
         const l=(k.querySelector('.kpi-label')||{}).textContent||'';
-        if(/conseillers? actifs|cn principal/i.test(l)&&k.style.display!=='none')k.style.display='none';
+        if(/conseillers? actifs|cn principal|orienteurs actifs/i.test(l)&&k.style.display!=='none')k.style.display='none';
       });
     }finally{_mcEnCours=false;}
   };
